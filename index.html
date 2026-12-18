@@ -832,6 +832,7 @@ if(parts.rsSettings){const blank={};SET_FIELDS.forEach(([k])=>blank[k]='');
 const keep={assignment:db.settings?.assignment||'',unit:db.settings?.unit||'',className:db.settings?.className||''};db.settings={...blank,...keep}}
 }
 closeReset();save();ensureClasses();renderAll();alert('تم التصفير ✓')}
+
 </script><style>
 #resetModal{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);z-index:99;display:none;align-items:center;justify-content:center;padding:14px}
 .rsBox{background:#f8fafc;border-radius:20px;width:min(760px,96vw);max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
