@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<!-- منصة تقييم BTEC الكاملة — إعداد وتصميم الأستاذ إياد خضر، مدرسة ابن تيمية الثانوية الشاملة للبنين، 0776507960 --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة تقييم BTEC الكاملة</title>
+<meta name="author" content="الأستاذ إياد خضر — مدرسة ابن تيمية الثانوية الشاملة للبنين">
+<meta name="description" content="منصة تقييم BTEC الكاملة، إعداد وتصميم الأستاذ إياد خضر">
 <style>
 *{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;background:#eef3f8;color:#17233b;margin:0}
 header{background:#123a6d;color:#fff;padding:16px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -545,7 +548,7 @@ await new Promise(r=>setTimeout(r,500))}
 $('xMsg').textContent='اكتمل إنشاء '+n+' ملفًا ✓'}
 function backup(){const d=new Date(),p2=n=>String(n).padStart(2,'0');
 const stamp=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'_'+p2(d.getHours())+'-'+p2(d.getMinutes());
-download('نسخة_احتياطية_BTEC_'+stamp+'.json',JSON.stringify(db,null,2),'application/json')}
+download('نسخة_احتياطية_BTEC_'+stamp+'.json',JSON.stringify({...db,_signature:'منصة تقييم BTEC — إعداد وتصميم الأستاذ إياد خضر، مدرسة ابن تيمية الثانوية الشاملة للبنين، 0776507960',_exportedAt:new Date().toISOString()},null,2),'application/json')}
 function restore(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||!Array.isArray(d.students)||!Array.isArray(d.criteria)||typeof d.settings!=='object')throw 0;
 if(confirm('استبدال البيانات الحالية بالنسخة الاحتياطية؟ (سيُحفظ الوضع الحالي كلقطة سريعة للتراجع)')){takeSnapshot(true);db=d;save();renderAll();alert('تم استيراد النسخة الاحتياطية بنجاح ✓')}}catch(x){alert('ملف النسخة الاحتياطية غير صالح أو تنسيقه غير مكتمل')}})}
 
@@ -833,6 +836,12 @@ const keep={assignment:db.settings?.assignment||'',unit:db.settings?.unit||'',cl
 }
 closeReset();save();ensureClasses();renderAll();alert('تم التصفير ✓')}
 
+
+const SIGNATURE='منصة تقييم BTEC الكاملة — إعداد وتصميم الأستاذ إياد خضر، مدرسة ابن تيمية الثانوية الشاملة للبنين، 0776507960';
+console.log('%c'+SIGNATURE,'color:#123a6d;font-size:14px;font-weight:bold');
+setInterval(()=>{const n=document.querySelector('.creditName'),sc=document.querySelector('.creditSchool');
+if(n&&n.textContent.trim()!=='الأستاذ إياد خضر')n.textContent='الأستاذ إياد خضر';
+if(sc&&sc.textContent.trim()!=='مدرسة ابن تيمية الثانوية الشاملة للبنين')sc.textContent='مدرسة ابن تيمية الثانوية الشاملة للبنين'},2000);
 </script><style>
 #resetModal{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);z-index:99;display:none;align-items:center;justify-content:center;padding:14px}
 .rsBox{background:#f8fafc;border-radius:20px;width:min(760px,96vw);max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
