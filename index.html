@@ -269,9 +269,8 @@ crit('CD.D2','تقييم خطة الأمن السيبراني',`لقد قمت ب
 const SET_FIELDS=[['program','عنوان البرنامج','شهادات Pearson BTEC International من المستوى 3 في تكنولوجيا المعلومات'],['unit','رقم الوحدة وعنوانها','الوحدة 11: الأمن السيبراني وإدارة الحوادث'],['assignment','عنوان الواجب','شركة زيرو لوك سايبر ZeroLock Cyber'],['className','الصف / الشعبة',''],['gender','جنس طلاب هذا الواجب','ذكر'],['assessor','اسم المُقيّم','إياد خضر'],['iv','اسم المدقق الداخلي',''],['leadIv','اسم المدقق الداخلي الرئيسي',''],['issued','تاريخ تسليم المهمة للطالب','8/11/2026'],['deadline','الموعد النهائي لاستلام المهمة','12/11/2026'],['submitted','تاريخ التسليم الفعلي','12/11/2026'],['feedback','تاريخ إعطاء التغذية الراجعة','22/11/2026'],['resubDate','تاريخ إعادة التسليم','23/11/2026'],['resubFeedback','تغذية إعادة التسليم الراجعة','26/11/2026'],['extension','تمديد بظروف مخففة؟ (لم يحدد/نعم/لا)','لا'],['generalDefault','تعليقات عامة افتراضية','']];
 let db;
 try{db=JSON.parse(localStorage.getItem('btec_platform_v1'))}catch(e){}
-if(!db){db={settings:{},criteria:DEF_CRITERIA,students:[{no:'UD89898',name:'AHMAD BANI KHALED',nameAr:'أحمد بني خالد',results:{},resub:{},general:'',resubGeneral:'',op1:'',op2:'',ivOpinion:'',ivAssessor:''}]};
-DEF_CRITERIA.forEach(c=>{const fail=['AB.D1','D.M4','CD.D2'].includes(c.code);db.students[0].results[c.code]={status:fail?'no':'yes',comment:fail?c.noM:c.yesM}});
-db.students[0].resub={'AB.D1':{status:'no',comment:DEF_CRITERIA[12].noM},'D.M4':{status:'yes',comment:DEF_CRITERIA[11].yesM},'CD.D2':{status:'no',comment:DEF_CRITERIA[13].noM}};}
+if(!db){db={settings:{},criteria:DEF_CRITERIA,students:[],_freshDefault:true};
+}
 SET_FIELDS.forEach(([k,,d])=>{if(db.settings[k]==null)db.settings[k]=d});
 let storageWarned=false;
 const SNAP_KEY='btec_platform_v1_snapshot';
@@ -351,7 +350,7 @@ if(stu(no)){skip++;return}
 db.students.push({no,name,nameAr:rest.find(x=>/[\u0600-\u06FF]/.test(x))||'',results:{},resub:{}});added++});return[added,skip]}
 function addBulk(){const[a,s]=parseLines($('bulk').value);save();renderAll();$('bulkMsg').textContent=`أُضيف ${a} وتُجاهل ${s}`}
 function download(name,content,type='text/plain;charset=utf-8'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type}));a.download=name;a.click()}
-const csvTemplate=()=>download('students_template.csv','رقم التسجيل,اسم الطالب,الاسم بالعربية,\nUD89898,AHMAD BANI KHALED,أحمد بني خالد\n','text/csv;charset=utf-8');
+const csvTemplate=()=>download('students_template.csv','رقم التسجيل,اسم الطالب,الاسم بالعربية,\nUD00000,STUDENT NAME,اسم الطالب\n','text/csv;charset=utf-8');
 function importCSV(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const[a,s]=parseLines(t);save();renderAll();$('bulkMsg').textContent=`استُورد ${a} وتُجاهل ${s}`})}
 function exportCSV(){download('btec_students.csv','رقم التسجيل,اسم الطالب,التقدير,بعد الإعادة,'+db.criteria.map(c=>c.code).join(',')+'\n'+
 db.students.map(s=>[s.no,'"'+s.name+'"',gradeOf(s.results||{}),gradeOf(mergedResults(s)),...db.criteria.map(c=>((s.results||{})[c.code]||{}).status==='yes'?'نعم':((s.results||{})[c.code]||{}).status==='no'?'لا':'')].join(',')).join('\n'),'text/csv;charset=utf-8')}
@@ -601,6 +600,7 @@ if(!c&&!nm)c=db.classes.find(x=>x.id==='grade12')||db.classes[0];
 if(!c){c={id:'c'+Date.now()+Math.floor(Math.random()*9999),name:nm,students:(a.students||[]).map(st=>({no:st.no,name:st.name,nameAr:st.nameAr||'',gender:st.gender||'M'}))};db.classes.push(c)}
 a.classId=c.id}});
 ensureUnit6();
+if(db._freshDefault){delete db._freshDefault;const u6=db.assignments.find(a=>a.classId==='grade10'&&(((a.settings||{}).unit||'').includes('الوحدة 6')||a.name.includes('الرسوم الرقمية')));if(u6){db.currentAssignment=u6.id;db.currentClass='grade10';db.settings=structuredClone(u6.settings||{});db.criteria=structuredClone(u6.criteria||[]);db.students=structuredClone(u6.students||[])}}
 const isPlaceholder=a=>a.name==='واجب جديد'&&!(a.criteria&&a.criteria.length);
 const _curWasPlaceholder=db.assignments.some(a=>a.id===db.currentAssignment&&isPlaceholder(a));
 db.assignments=db.assignments.filter(a=>!isPlaceholder(a));
@@ -942,4 +942,4 @@ if(sc&&sc.textContent.trim()!=='مدرسة ابن تيمية الثانوية ا
 <button class="rsGo" onclick="doReset()">تنفيذ التصفير</button>
 <button class="rsCancel" onclick="closeReset()">إلغاء</button>
 </div></div></div>
-<script>(function(){try{var id=localStorage.getItem('btec_visitor_id');if(!id){id='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('btec_visitor_id',id);}var q=localStorage.getItem('btec_counted')?'':'?action=visit&event='+encodeURIComponent('زيارة')+'&id='+encodeURIComponent(id)+'&page='+encodeURIComponent(location.pathname);fetch('https://script.google.com/macros/s/AKfycbwkIqVjfStNs_EI4isgQ0M6p6o-th_4c4UjJqP8qqokEosdFe7rB1HVFGltL0RVltIt9A/exec'+q).then(function(r){return r.json();}).then(function(d){localStorage.setItem('btec_counted','1');var el=document.getElementById('visitCounter');if(el)el.textContent='👥 عدد الزوار: '+d.visitors;}).catch(function(){var el=document.getElementById('visitCounter');if(el)el.textContent='👥 عدد الزوار';});}catch(e){}})();</script></body></html>
+<script>window.addEventListener('load',function(){var run=function(){try{var id=localStorage.getItem('btec_visitor_id');if(!id){id='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('btec_visitor_id',id);}var today=new Date().toLocaleDateString('en-GB');var q=(localStorage.getItem('btec_counted_day')===today)?'':'?action=visit&event='+encodeURIComponent('زيارة')+'&id='+encodeURIComponent(id)+'&page='+encodeURIComponent(location.pathname);var ctl=('AbortController' in window)?new AbortController():null;if(ctl)setTimeout(function(){ctl.abort();},6000);fetch('https://script.google.com/macros/s/AKfycbwkIqVjfStNs_EI4isgQ0M6p6o-th_4c4UjJqP8qqokEosdFe7rB1HVFGltL0RVltIt9A/exec'+q,ctl?{signal:ctl.signal}:undefined).then(function(r){return r.json();}).then(function(d){localStorage.setItem('btec_counted_day',today);var el=document.getElementById('visitCounter');if(el)el.textContent='👥 عدد الزوار: '+d.visitors;}).catch(function(){var el=document.getElementById('visitCounter');if(el)el.textContent='👥 عدد الزوار';});}catch(e){}};if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:3000});else setTimeout(run,1200);});</script></body></html>
