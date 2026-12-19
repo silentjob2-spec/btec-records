@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- منصة تقييم BTEC الكاملة — إعداد وتصميم الأستاذ إياد خضر، مدرسة ابن تيمية الثانوية الشاملة للبنين، 0776507960 --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>منصة تقييم BTEC الكاملة</title>
+<title>منصة تقييم BTEC</title>
 <meta name="author" content="الأستاذ إياد خضر — مدرسة ابن تيمية الثانوية الشاملة للبنين">
 <meta name="description" content="منصة تقييم BTEC الكاملة، إعداد وتصميم الأستاذ إياد خضر">
 <style>
@@ -135,7 +135,7 @@ button:hover{transform:translateY(-1px)}
 <div class="quick">
 <button onclick="tab('grade')">الانتقال للتقييم</button>
 <button class="ghost" onclick="tab('students')">إدارة الطلاب</button>
-<button class="ghost" onclick="tab('export')">استخراج Word</button>
+<button class="ghost" onclick="tab('export')">استخراج سجلات التقييم</button>
 </div>
 <h3>الطلاب وتقديراتهم</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>الرقم</th><th>الاسم</th><th>التقدير</th><th>بعد الإعادة</th><th>المعايير المحققة</th></tr></thead><tbody id="dashStudents"></tbody></table></div>
@@ -157,7 +157,7 @@ button:hover{transform:translateY(-1px)}
 <div class="sub sub2"><h3>٢) اختيار الواجب الذي ستعمل عليه</h3>
 <div class="grid"><div><label>الصف / الشعبة</label><select id="classSelect" onchange="switchClass(this.value)"></select></div>
 <div><label>واجب هذا الصف</label><select id="assignmentSelect" onchange="switchAssignment(this.value)"></select></div></div>
-<div class="row"><button class="ok" onclick="addClass()">+ صف جديد</button><button class="ghost" onclick="renameClass()">تسمية الصف الحالي</button></div>
+<div class="row"></div>
 <div class="row"><label style="margin:0">نقل هذا الواجب وطلابه إلى:</label><select id="moveClassSelect" style="width:auto;min-width:200px"></select><button onclick="moveAssignmentToClass()">نقل</button>
 <button class="danger" onclick="deleteAssignment()">حذف الواجب المختار</button></div>
 <p class="hint" id="currentSummary" style="font-weight:bold"></p></div>
@@ -188,7 +188,7 @@ button:hover{transform:translateY(-1px)}
 <div><label>رمز المعيار</label><input id="cCode" placeholder="A.P1"></div>
 <div><label>نص المعيار</label><input id="cText"></div>
 <div><label>تعليق عند التحقيق</label><textarea id="cYesM"></textarea></div>
-<div><label>تعليق عند عدم التحقيق</label><textarea id="cNoM"></textarea></div>
+<div><label>تعليق عند عدم التحقيق</label><textarea id="cNoM"></textarea></div><div><label>تعليق التحقيق (أنثى) — اتركه فارغًا للتأنيث التلقائي</label><textarea id="cYesF"></textarea></div><div><label>تعليق عدم التحقيق (أنثى) — اتركه فارغًا للتأنيث التلقائي</label><textarea id="cNoF"></textarea></div>
 
 </div><div class="row"><button onclick="addCriterion()">حفظ المعيار في المكتبة</button></div>
 <div id="criteriaTable"></div></section>
@@ -223,13 +223,13 @@ button:hover{transform:translateY(-1px)}
 <div class="row"><button class="ghost" onclick="genIV()">توليد الرأيين تلقائيًا</button>
 <button class="ok" onclick="saveIV()">حفظ التدقيق</button><span id="ivMsg"></span></div></section>
 
-<section id="s-word"><h2>قراءة سجلات Word</h2>
+<section id="s-word"><h2>قراءة سجلات من خارج الموقع</h2>
 <p class="hint">شاشة مستقلة لا تغيّر بيانات باقي الأقسام: اختر ملف سجل واحدًا أو عدة ملفات، فيظهر سجل التسليم وسجل إعادة التسليم معًا، عدّل عليهما هنا ثم صدّر النوع الذي تريده من هذه الشاشة نفسها.</p>
 <div class="row"><label class="btn" style="cursor:pointer">📥 اختيار ملفات سجلات Word<input type="file" accept=".docx" multiple hidden onchange="readWordRecords(event)"></label><span id="wordMsg"></span></div>
 <div id="wordResults"></div>
 </section>
 
-<section id="s-export"><h2>استخراج ملفات Word</h2>
+<section id="s-export"><h2>استخراج سجلات التقييم</h2>
 <p class="hint">يعبّئ البيانات داخل نموذج Pearson الأصلي نفسه دون تغيير شكله. يمكن استخراج كل سجل وحده أو السجلين معًا في ملف واحد. تُعبّأ خانة توقيع الطالب باسم الطالب وخانة توقيع المقيّم باسمه.</p>
 <div class="grid">
 <div><label>نوع السجل</label><select id="xType"><option value="first">سجل التقييم – التسليم</option><option value="resub">سجل إعادة التسليم</option><option value="both">سجل التسليم وإعادة التسليم معًا في ملف واحد</option><option value="iv">التدقيق الداخلي</option><option value="ivResub">التدقيق الداخلي لإعادة التسليم</option></select></div>
@@ -244,10 +244,14 @@ button:hover{transform:translateY(-1px)}
 <script>
 const lvl=c=>/\.P\d/.test(c)?'lvlP':/\.M\d/.test(c)?'lvlM':/\.D\d/.test(c)?'lvlD':'';
 const LEGEND='<div class="legend"><span class="lvlP">معايير P النجاح</span><span class="lvlM">معايير M التفوق</span><span class="lvlD">معايير D الامتياز</span></div>';
-const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PW='PayWave Retail Solutions', CW='Clearwater Aquatics Group';
-function crit(code,text,ym,nm){const f=s=>s.replace('لقد شرحت','لقد شرحتِ').replace('لم تشرح','لم تشرحي').replace('لقد قمت','لقد قمتِ').replace('لم تقم','لم تقومي').replace('لقد وضعت','لقد وضعتِ').replace('لم تضع','لم تضعي').replace('لم تقدم','لم تقدمي');
-return{code,text,yesM:ym,noM:nm,yesF:f(ym),noF:f(nm)}}
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); const PW='PayWave Retail Solutions', CW='Clearwater Aquatics Group';
+function critKey(code){const m=String(code||'').match(/^([A-D]+)\.([PMD])(\d+)$/);if(!m)return[9,9,9,9];const last=m[1].charCodeAt(m[1].length-1)-65;return[last,m[1].length,{P:0,M:1,D:2}[m[2]],+m[3]]}
+function sortCriteria(){db.criteria.sort((a,b)=>{const x=critKey(a.code),y=critKey(b.code);for(let i=0;i<4;i++)if(x[i]!==y[i])return x[i]-y[i];return 0})}
+function feminizeComment(t){return String(t||'')
+.replace(/لقد (شرحت|قمت|وضعت|وصفت|قدمت|أنجزت|حللت|قيّمت|قيمت|نفذت|صممت|أعددت|كتبت)(?![\u0600-\u06FF])/g,'لقد $1ِ')
+.replace(/لم (تشرح|تضع|تقدم|تصف|تنجز|تحلل|تنفذ|تصمم|تكتب)(?![\u0600-\u06FF])/g,'لم $1ي')
+.replace(/لم تقم/g,'لم تقومي').replace(/لم تعدّ/g,'لم تعدّي').replace(/لم تعد(?![\u0600-\u06FF])/g,'لم تعدي')}
+function crit(code,text,ym,nm){return{code,text,yesM:ym,noM:nm,yesF:feminizeComment(ym),noF:feminizeComment(nm)}}
 const DEF_CRITERIA=[
 crit('A.P1','شرح تهديدات الأمن السيبراني',`لقد شرحت تهديدات الأمن السيبراني المختلفة التي يمكن أن تؤثر في أنظمة تكنولوجيا المعلومات في شركة ${PW}`,`لم تشرح تهديدات الأمن السيبراني المختلفة التي يمكن أن تؤثر في أنظمة تكنولوجيا المعلومات في شركة ${PW}`),
 crit('A.P2','شرح ثغرات النظام',`لقد شرحت ثغرات النظام التي يمكن أن تؤثر في أنظمة تكنولوجيا المعلومات في شركة ${PW}`,`لم تشرح ثغرات النظام التي يمكن أن تؤثر في أنظمة تكنولوجيا المعلومات في شركة ${PW}`),
@@ -263,7 +267,7 @@ crit('C.M3','أسباب اختيارات التدابير الأمنية',`لق�
 crit('D.M4','تحليل تنفيذ الإجراءات الجنائية','لقد قمت بتقديم تحليل لكيفية تنفيذ الإجراءات الجنائية على نظام مشبوه','لم تقدم تحليلًا لكيفية تنفيذ الإجراءات الجنائية على نظام مشبوه'),
 crit('AB.D1','تقييم فعالية تدابير الحماية',`لقد قمت بتقييم فعالية التدابير المستخدمة لحماية شركة ${PW} من تهديدات الأمن السيبراني`,`لم تقم بتقييم فعالية التدابير المستخدمة لحماية شركة ${PW} من تهديدات الأمن السيبراني`),
 crit('CD.D2','تقييم خطة الأمن السيبراني',`لقد قمت بتقييم خطة الأمن السيبراني، بما في ذلك أثرها في السياسات الداخلية ومزودي الخدمات الخارجية في شركة ${CW}`,`لم تقم بتقييم خطة الأمن السيبراني، بما في ذلك أثرها في السياسات الداخلية ومزودي الخدمات الخارجية في شركة ${CW}`)];
-const SET_FIELDS=[['program','عنوان البرنامج','شهادات Pearson BTEC International من المستوى 3 في تكنولوجيا المعلومات'],['unit','رقم الوحدة وعنوانها','الوحدة 11: الأمن السيبراني وإدارة الحوادث'],['assignment','عنوان الواجب','شركة زيرو لوك سايبر ZeroLock Cyber'],['className','الصف / الشعبة',''],['assessor','اسم المُقيّم','إياد خضر'],['iv','اسم المدقق الداخلي',''],['leadIv','اسم المدقق الداخلي الرئيسي',''],['issued','تاريخ تسليم المهمة للطالب','8/11/2026'],['deadline','الموعد النهائي لاستلام المهمة','12/11/2026'],['submitted','تاريخ التسليم الفعلي','12/11/2026'],['feedback','تاريخ إعطاء التغذية الراجعة','22/11/2026'],['resubDate','تاريخ إعادة التسليم','23/11/2026'],['resubFeedback','تغذية إعادة التسليم الراجعة','26/11/2026'],['extension','تمديد بظروف مخففة؟ (لم يحدد/نعم/لا)','لا'],['generalDefault','تعليقات عامة افتراضية','']];
+const SET_FIELDS=[['program','عنوان البرنامج','شهادات Pearson BTEC International من المستوى 3 في تكنولوجيا المعلومات'],['unit','رقم الوحدة وعنوانها','الوحدة 11: الأمن السيبراني وإدارة الحوادث'],['assignment','عنوان الواجب','شركة زيرو لوك سايبر ZeroLock Cyber'],['className','الصف / الشعبة',''],['gender','جنس طلاب هذا الواجب','ذكر'],['assessor','اسم المُقيّم','إياد خضر'],['iv','اسم المدقق الداخلي',''],['leadIv','اسم المدقق الداخلي الرئيسي',''],['issued','تاريخ تسليم المهمة للطالب','8/11/2026'],['deadline','الموعد النهائي لاستلام المهمة','12/11/2026'],['submitted','تاريخ التسليم الفعلي','12/11/2026'],['feedback','تاريخ إعطاء التغذية الراجعة','22/11/2026'],['resubDate','تاريخ إعادة التسليم','23/11/2026'],['resubFeedback','تغذية إعادة التسليم الراجعة','26/11/2026'],['extension','تمديد بظروف مخففة؟ (لم يحدد/نعم/لا)','لا'],['generalDefault','تعليقات عامة افتراضية','']];
 let db;
 try{db=JSON.parse(localStorage.getItem('btec_platform_v1'))}catch(e){}
 if(!db){db={settings:{},criteria:DEF_CRITERIA,students:[{no:'UD89898',name:'AHMAD BANI KHALED',nameAr:'أحمد بني خالد',results:{},resub:{},general:'',resubGeneral:'',op1:'',op2:'',ivOpinion:'',ivAssessor:''}]};
@@ -290,19 +294,20 @@ else if(anyEval){grade='قيد التقييم';reason='معايير نجاح (P)
 return{grade,reason,missingP:mp,missingM:mm,missingD:md}}
 function gradeOf(results){return gradeDetails(results).grade}
 function mergedResults(s){return{...s.results,...Object.fromEntries(Object.entries(s.resub||{}).filter(([,v])=>v.status))}}
-const TABS=[['dashboard','لوحة التحكم'],['settings','بيانات الواجب'],['students','إدارة الطلاب'],['criteria','إدارة المعايير'],['grade','تقييم الطلاب'],['resub','إعادة التسليم'],['iv','التدقيق الداخلي'],['word','قراءة سجلات Word'],['export','استخراج ملفات Word']];
+const TABS=[['dashboard','لوحة التحكم'],['settings','بيانات الواجب'],['students','إدارة الطلاب'],['criteria','إدارة المعايير'],['grade','تقييم الطلاب'],['resub','إعادة التسليم'],['iv','التدقيق الداخلي'],['export','استخراج سجلات التقييم'],['word','قراءة سجلات من خارج الموقع']];
 const ICONS={dashboard:'📊',settings:'⚙️',students:'👥',criteria:'🎯',grade:'📝',resub:'🔄',iv:'🔍',word:'📥',export:'📄'};
 $('nav').innerHTML=TABS.map(([k,t])=>`<button id="nav-${k}" onclick="tab('${k}')"><span class="ic">${ICONS[k]||''}</span>${t}</button>`).join('');
 function tab(k){TABS.forEach(([x,t])=>{$('s-'+x).classList.toggle('on',x===k);const b=$('nav-'+x);if(b)b.classList.toggle('on',x===k);if(x===k)$('pageTitle').textContent=t});document.getElementById('side').classList.remove('open');renderAll()}
-function renderStats(){const g={U:0,P:0,M:0,D:0};db.students.forEach(s=>{const x=gradeOf(s.results||{});if(g[x]!=null)g[x]++});
-$('stats').innerHTML=[['الطلاب المسجلون',db.students.length],['المعايير المضافة',db.criteria.length],['ملفات جاهزة',db.students.length],['U',g.U],['P',g.P],['M',g.M],['D',g.D]].map(([t,n])=>`<div class="stat">${t}<b>${n}</b></div>`).join('');
+function renderStats(){const g={U:0,P:0,M:0,D:0};let pending=0,ready=0;db.students.forEach(s=>{const x=gradeOf(s.results||{});if(g[x]!=null)g[x]++;if(db.criteria.length&&db.criteria.every(c=>((s.results||{})[c.code]||{}).status))ready++});
+pending=db.students.length-ready;
+$('stats').innerHTML=[['الطلاب المسجلون',db.students.length],['المعايير المضافة',db.criteria.length],['ملفات جاهزة',ready],['قيد التقييم',pending],['U',g.U],['P',g.P],['M',g.M],['D',g.D]].map(([t,n])=>`<div class="stat">${t}<b>${n}</b></div>`).join('');
 const dc=$('dashContext');if(dc)dc.textContent='تعمل الآن على: '+((db.settings.className)?db.settings.className+' | ':'')+(db.settings.unit||'')+' | '+(db.settings.assignment||'');
 const ds=$('dashStudents');if(ds)ds.innerHTML=db.students.length?db.students.map(st=>{const done=db.criteria.filter(c=>((st.results||{})[c.code]||{}).status==='yes').length;const hasResub=Object.values(st.resub||{}).some(v=>v&&v.status);return `<tr><td>${esc(st.no)}</td><td>${esc(st.nameAr||st.name)}</td><td><span class="badge">${gradeOf(st.results||{})}</span></td><td>${hasResub?'<span class="badge">'+gradeOf(mergedResults(st))+'</span>':''}</td><td>${done} من ${db.criteria.length}</td></tr>`}).join(''):'<tr><td colspan="5">لا يوجد طلاب بعد</td></tr>'}
 function renderSettings(){ensureAssignments();
 const a=db.assignments.find(x=>x.id===db.currentAssignment);
 const sum=$('currentSummary');if(sum)sum.textContent=a?('تعمل الآن على: '+(db.settings.program||'')+' | '+(db.settings.unit||'')+' | '+(db.settings.assignment||a.name)+' — '+db.criteria.length+' معيارًا'):'';
 $('settingsGrid').innerHTML=SET_FIELDS.filter(([k])=>!['program','unit','assignment'].includes(k))
-.map(([k,t])=>`<div><label>${t}</label>${k==='generalDefault'?`<textarea id="set_${k}">${esc(db.settings[k]||'')}</textarea>`:`<input id="set_${k}" value="${esc(db.settings[k]||'')}">`}</div>`).join('')}
+.map(([k,t])=>`<div><label>${t}</label>${k==='generalDefault'?`<textarea id="set_${k}">${esc(db.settings[k]||'')}</textarea>`:k==='gender'?`<select id="set_gender"><option value="ذكر" ${db.settings.gender!=='أنثى'?'selected':''}>ذكر</option><option value="أنثى" ${db.settings.gender==='أنثى'?'selected':''}>أنثى</option></select>`:`<input id="set_${k}" value="${esc(db.settings[k]||'')}">`}</div>`).join('')}
 function updateNewStudentsNote(){const nc=$('newClass'),note=$('newStudentsNote');if(!nc||!note)return;
 const c=db.classes.find(x=>x.id===nc.value);const n=c?(c.students||[]).length:0;
 note.textContent=c?(n?`سيأخذ طلاب ${c.name} (${n} طالبًا) تلقائيًا`:`${c.name} لا طلاب فيه بعد؛ أضفهم من إدارة الطلاب بعد إنشاء الواجب`):''}
@@ -317,15 +322,18 @@ if(_c){a.classId=_c.id;a.students=_c.students.map(blankStudent)}
 else{_c={id:'c'+Date.now(),name:cls||('صف: '+name),students:a.students.map(st=>({no:st.no,name:st.name,nameAr:st.nameAr||''}))};db.classes.push(_c);a.classId=_c.id}
 db.assignments.push(a);$('newProgram').value='';$('newUnit').value='';$('newAssignment').value='';
 loadAssignment(a);$('asgMsg').textContent='أُضيف الواجب واختير للعمل عليه؛ عبّئ بياناته بالأسفل ثم أضف معاييره من إدارة المعايير ✓'}
-function saveSettings(){SET_FIELDS.filter(([k])=>!['program','unit','assignment'].includes(k)).forEach(([k])=>db.settings[k]=$('set_'+k).value);save();$('setMsg').textContent='تم الحفظ ✓'}
+function saveSettings(){SET_FIELDS.filter(([k])=>!['program','unit','assignment'].includes(k)).forEach(([k])=>db.settings[k]=$('set_'+k).value);
+db.students.forEach(st=>['results','resub'].forEach(store=>db.criteria.forEach(c=>{const r=(st[store]||{})[c.code];
+if(r&&r.status&&(r.comment===c.yesM||r.comment===c.noM||r.comment===c.yesF||r.comment===c.noF||r.comment===feminizeComment(c.yesM)||r.comment===feminizeComment(c.noM)))r.comment=commentFor(c,st,r.status)})));
+save();renderAll();$('setMsg').textContent='تم الحفظ ✓'}
 function fillSelects(){const o=db.students.map(s=>`<option value="${esc(s.no)}">${esc(s.name)} (${esc(s.no)})</option>`).join('');
 ['gStudent','rStudent','ivStudent','xStudent'].forEach(id=>{const v=$(id).value;$(id).innerHTML=o;if(stu(v))$(id).value=v})}
 function renderStudents(){const q=($('search').value||'').toLowerCase();
 $('studentsTable').innerHTML=`<table><tr><th>رقم التسجيل</th><th>الاسم</th><th>الاسم بالعربية</th><th>حقق</th><th>التقدير</th><th>بعد الإعادة</th><th>إجراءات</th></tr>`+
-db.students.filter(s=>(s.name+s.no+(s.nameAr||'')).toLowerCase().includes(q)).map(s=>`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td>${esc(s.nameAr)}</td><td>${Object.values(s.results||{}).filter(r=>r.status==='yes').length}/${db.criteria.length}</td><td><span class="badge">${gradeOf(s.results||{})}</span></td><td>${Object.values(s.resub||{}).some(r=>r.status)?`<span class="badge">${gradeOf(mergedResults(s))}</span>`:''}</td><td><button class="ghost" onclick="delStudent('${esc(s.no)}')">حذف</button></td></tr>`).join('')+'</table>'}
+db.students.filter(s=>(s.name+s.no+(s.nameAr||'')).toLowerCase().includes(q)).map(s=>`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td>${esc(s.nameAr)}</td><td>${Object.values(s.results||{}).filter(r=>r.status==='yes').length}/${db.criteria.length}</td><td><span class="badge">${gradeOf(s.results||{})}</span></td><td>${Object.values(s.resub||{}).some(r=>r.status)?`<span class="badge">${gradeOf(mergedResults(s))}</span>`:''}</td><td><button class="ghost" onclick="delStudent(${esc(JSON.stringify(s.no))})">حذف</button></td></tr>`).join('')+'</table>'}
 function addStudent(){const no=$('stNo').value.trim(),name=$('stName').value.trim();if(!no||!name)return alert('أدخل الرقم والاسم');
 if(stu(no))return alert('رقم التسجيل موجود مسبقًا');
-db.students.push({no,name,nameAr:$('stNameAr').value.trim(),results:{},resub:{}});
+db.students.push({no,name,nameAr:$('stNameAr').value.trim(),gender:db.settings.gender==='أنثى'?'F':'M',results:{},resub:{}});
 $('stNo').value='';$('stName').value='';$('stNameAr').value='';save();renderAll()}
 function delStudent(no){const st=stu(no);if(confirm('حذف الطالب '+(st?st.name:no)+' نهائيًا من هذا الصف وكل واجباته؟')){takeSnapshot(true);
 db.students=db.students.filter(s=>s.no!==no);
@@ -344,20 +352,31 @@ if(ni>=0){no=p[ni];rest=p.filter((_,i)=>i!==ni);name=rest[0]}else{no=p[0];name=p
 if(stu(no)){skip++;return}
 db.students.push({no,name,nameAr:rest.find(x=>/[\u0600-\u06FF]/.test(x))||'',results:{},resub:{}});added++});return[added,skip]}
 function addBulk(){const[a,s]=parseLines($('bulk').value);save();renderAll();$('bulkMsg').textContent=`أُضيف ${a} وتُجاهل ${s}`}
-function download(name,content,type='text/plain;charset=utf-8'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type}));a.download=name;a.click()}
+function download(name,content,type='text/plain;charset=utf-8'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 const csvTemplate=()=>download('students_template.csv','رقم التسجيل,اسم الطالب,الاسم بالعربية,\nUD89898,AHMAD BANI KHALED,أحمد بني خالد\n','text/csv;charset=utf-8');
 function importCSV(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const[a,s]=parseLines(t);save();renderAll();$('bulkMsg').textContent=`استُورد ${a} وتُجاهل ${s}`})}
 function exportCSV(){download('btec_students.csv','رقم التسجيل,اسم الطالب,التقدير,بعد الإعادة,'+db.criteria.map(c=>c.code).join(',')+'\n'+
 db.students.map(s=>[s.no,'"'+s.name+'"',gradeOf(s.results||{}),gradeOf(mergedResults(s)),...db.criteria.map(c=>((s.results||{})[c.code]||{}).status==='yes'?'نعم':((s.results||{})[c.code]||{}).status==='no'?'لا':'')].join(',')).join('\n'),'text/csv;charset=utf-8')}
-function renderCriteria(){const _a=(db.assignments||[]).find(x=>x.id===db.currentAssignment);const _c=$('critContext');if(_c)_c.textContent='معايير واجب: '+(_a?_a.name:'')+(db.settings.unit?' | '+db.settings.unit:'')+' ('+db.criteria.length+' معيارًا) — عدّل الموجود أو أضف معيارًا جديدًا لهذا الواجب فقط';$('criteriaTable').innerHTML=LEGEND+'<table><tr><th>الرمز</th><th>نص المعيار</th><th>تعليق التحقيق</th><th>تعليق عدم التحقيق</th><th></th></tr>'+
+function renderCriteria(){const _a=(db.assignments||[]).find(x=>x.id===db.currentAssignment);const _c=$('critContext');if(_c)_c.textContent='معايير واجب: '+(_a?_a.name:'')+(db.settings.unit?' | '+db.settings.unit:'')+' ('+db.criteria.length+' معيارًا) — عدّل الموجود أو أضف معيارًا جديدًا لهذا الواجب فقط';$('criteriaTable').innerHTML=LEGEND+'<table><tr><th>الرمز</th><th>نص المعيار</th><th>تعليق التحقيق (ذكر)</th><th>تعليق عدم التحقيق (ذكر)</th><th>تعليق التحقيق (أنثى)</th><th>تعليق عدم التحقيق (أنثى)</th><th></th></tr>'+
 db.criteria.map((c,i)=>`<tr class="${lvl(c.code)}"><td>${esc(c.code)}</td><td><input value="${esc(c.text)}" onchange="db.criteria[${i}].text=this.value;save()"></td>
 <td><textarea onchange="db.criteria[${i}].yesM=this.value;save()">${esc(c.yesM)}</textarea></td>
 <td><textarea onchange="db.criteria[${i}].noM=this.value;save()">${esc(c.noM)}</textarea></td>
+<td><textarea onchange="db.criteria[${i}].yesF=this.value;save()">${esc((c.yesF&&c.yesF!==c.yesM)?c.yesF:feminizeComment(c.yesM))}</textarea></td>
+<td><textarea onchange="db.criteria[${i}].noF=this.value;save()">${esc((c.noF&&c.noF!==c.noM)?c.noF:feminizeComment(c.noM))}</textarea></td>
 <td><button class="danger" onclick="if(confirm('حذف المعيار؟')){db.criteria.splice(${i},1);save();renderAll()}">حذف</button></td></tr>`).join('')+'</table>'}
 function addCriterion(){const code=$('cCode').value.trim();if(!code)return alert('أدخل رمز المعيار');
-const c={code,text:$('cText').value,yesM:$('cYesM').value,noM:$('cNoM').value,yesF:$('cYesM').value,noF:$('cNoM').value};
-const i=db.criteria.findIndex(x=>x.code===code);i>=0?db.criteria[i]=c:db.criteria.push(c);save();renderAll();['cCode','cText','cYesM','cNoM'].forEach(id=>$(id).value='');$('cCode').focus()}
-function commentFor(c,s,status){return status==='yes'?c.yesM:status==='no'?c.noM:''}
+const c={code,text:$('cText').value,yesM:$('cYesM').value,noM:$('cNoM').value,yesF:($('cYesF')&&$('cYesF').value.trim())||feminizeComment($('cYesM').value),noF:($('cNoF')&&$('cNoF').value.trim())||feminizeComment($('cNoM').value)};
+const i=db.criteria.findIndex(x=>x.code===code);i>=0?db.criteria[i]=c:db.criteria.push(c);save();renderAll();['cCode','cText','cYesM','cNoM','cYesF','cNoF'].forEach(id=>{if($(id))$(id).value=''});['cCode'].forEach(id=>$(id).value='');$('cCode').focus()}
+function commentFor(c,s,status){if(!status)return'';
+const fem=db.settings.gender?db.settings.gender==='أنثى':(s&&s.gender==='F');
+if(status==='yes')return fem?((c.yesF&&c.yesF!==c.yesM)?c.yesF:feminizeComment(c.yesM)):c.yesM;
+return fem?((c.noF&&c.noF!==c.noM)?c.noF:feminizeComment(c.noM)):c.noM}
+function setGender(no,g){const st=stu(no);if(!st)return;st.gender=g;
+(db.assignments||[]).filter(a=>a.classId===db.currentClass).forEach(a=>{(a.students||[]).forEach(x=>{if(x.no===no)x.gender=g})});
+(db.classes||[]).filter(c=>c.id===db.currentClass).forEach(c=>(c.students||[]).forEach(x=>{if(x.no===no)x.gender=g}));
+['results','resub'].forEach(store=>db.criteria.forEach(c=>{const r=(st[store]||{})[c.code];
+if(r&&r.status&&(r.comment===c.yesM||r.comment===c.noM||r.comment===c.yesF||r.comment===c.noF||r.comment===feminizeComment(c.yesM)||r.comment===feminizeComment(c.noM)))r.comment=commentFor(c,st,r.status)}));
+save();renderAll()}
 function gradeRows(s,store,prefix){return '<table class="crit"><tr><th>المعيار المستهدف</th><th>هل تم تحقيق المعيار؟</th><th>تعليقات التقييم</th></tr>'+
 db.criteria.filter(c=>store==='results'||((s.results||{})[c.code]||{}).status==='no').map(c=>{const r=(s[store]||{})[c.code]||{};
 return`<tr class="${lvl(c.code)}"><td>${esc(c.code)}<br><small>${esc(c.text)}</small></td><td><select id="${prefix}_st_${c.code}" onchange="autoComment('${prefix}','${c.code}')">
@@ -537,16 +556,26 @@ docFile.data=new TextEncoder().encode(new XMLSerializer().serializeToString(xml)
 return zipStore(files)}
 
 function preview(){const s=stu($('xScope').value==='one'?$('xStudent').value:db.students[0]?.no);if(s)$('previewBox').innerHTML=recordHTML(s,$('xType').value)}
-async function exportWord(){const type=$('xType').value,list=($('xScope').value==='one'?[stu($('xStudent').value)]:db.students).filter(Boolean);
+async function zipFiles(files){const enc=new TextEncoder();let chunks=[],central=[],offset=0;
+for(const f of files){const name=enc.encode(f.name),crc=crc32(f.data);let method=0,comp=f.data;
+try{if(window.CompressionStream){const cs=new CompressionStream('deflate-raw');const buf=await new Response(new Blob([f.data]).stream().pipeThrough(cs)).arrayBuffer();if(buf.byteLength<f.data.length){method=8;comp=new Uint8Array(buf)}}}catch(e){}
+const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,method,true);lh.setUint32(14,crc,true);lh.setUint32(18,comp.length,true);lh.setUint32(22,f.data.length,true);lh.setUint16(26,name.length,true);
+chunks.push(new Uint8Array(lh.buffer),name,comp);
+const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,method,true);ch.setUint32(16,crc,true);ch.setUint32(20,comp.length,true);ch.setUint32(24,f.data.length,true);ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
+central.push(new Uint8Array(ch.buffer),name);offset+=30+name.length+comp.length}
+const csize=central.reduce((a,c)=>a+c.length,0),eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+return new Blob([...chunks,...central,new Uint8Array(eo.buffer)],{type:'application/zip'})}
+async function exportWord(){sortCriteria();const type=$('xType').value,list=($('xScope').value==='one'?[stu($('xStudent').value)]:db.students).filter(Boolean);
 const jobs={first:[['first','سجل_التقييم']],resub:[['resub','سجل_إعادة_التسليم']],both:[['both','سجل_التسليم_وإعادة_التسليم']],iv:[['ivFirst','التدقيق_الداخلي']],ivResub:[['ivResub','التدقيق_الداخلي_لإعادة_التسليم']]}[type];
-let n=0;for(const s of list)for(const[job,label]of jobs){n++;
-$('xMsg').textContent='جارٍ إنشاء الملف '+n+' من '+(list.length*jobs.length)+' ('+s.name+')...';
+const files=[];let n=0;for(const s of list)for(const[job,label]of jobs){n++;$('xMsg').textContent='جارٍ إنشاء الملف '+n+' من '+(list.length*jobs.length)+' ('+s.name+')...';
 const blob=job==='ivFirst'?await createIVDoc(s,'first'):job==='ivResub'?await createIVDoc(s,'resub'):await createOriginalDoc(s,job);
-const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-a.download=`${label} _${(s.nameAr||s.name).replace(/[\\/:*?"<>|]+/g,' ').trim()}.docx`;a.click();
-await new Promise(r=>setTimeout(r,500))}
-$('xMsg').textContent='اكتمل إنشاء '+n+' ملفًا ✓'}
-function backup(){const d=new Date(),p2=n=>String(n).padStart(2,'0');
+files.push({name:`${label} _${(s.nameAr||s.name).replace(/[\\/:*?"<>|]+/g,' ').trim()}.docx`,data:new Uint8Array(await blob.arrayBuffer())})}
+if(!files.length){$('xMsg').textContent='لا يوجد طلاب للاستخراج';return}
+const a=document.createElement('a');
+if(files.length===1){a.href=URL.createObjectURL(new Blob([files[0].data],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));a.download=files[0].name}
+else{a.href=URL.createObjectURL(await zipFiles(files));a.download='سجلات_التقييم_'+new Date().toISOString().slice(0,10)+'.zip'}
+a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+$('xMsg').textContent='اكتمل إنشاء '+files.length+' ملفًا'+(files.length>1?' داخل ملف ZIP واحد مضغوط':'')}function backup(){const d=new Date(),p2=n=>String(n).padStart(2,'0');
 const stamp=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'_'+p2(d.getHours())+'-'+p2(d.getMinutes());
 download('نسخة_احتياطية_BTEC_'+stamp+'.json',JSON.stringify({...db,_signature:'منصة تقييم BTEC — إعداد وتصميم الأستاذ إياد خضر، مدرسة ابن تيمية الثانوية الشاملة للبنين، 0776507960',_exportedAt:new Date().toISOString()},null,2),'application/json')}
 function restore(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||!Array.isArray(d.students)||!Array.isArray(d.criteria)||typeof d.settings!=='object')throw 0;
@@ -565,13 +594,25 @@ if(/^[A-Za-z]{1,4}\d+$/.test(st.name)&&!/^[A-Za-z]{1,4}\d+$/.test(st.no)){const 
 function repairAllStudents(){(db.students||[]).forEach(fixStudentFields);
 (db.assignments||[]).forEach(a=>(a.students||[]).forEach(fixStudentFields));
 (db.classes||[]).forEach(c=>(c.students||[]).forEach(fixStudentFields))}
+const UNIT6_SEED={"name": "الرسوم الرقمية والمتحركة", "settings": {"program": "Pearson BTEC International L2 Diploma in Information Technology", "unit": "الوحدة 6: مقدمة في الرسوم الرقمية والرسوم المتحركة", "assignment": "الرسوم الرقمية والمتحركة", "assessor": "", "iv": "", "leadIv": "", "issued": "13/12/2026", "deadline": "16/12/2026", "submitted": "16/12/2026", "feedback": "22/12/2026", "resubDate": "27/1/2027", "resubFeedback": "29/1/2027", "extension": "لا", "generalDefault": "", "className": "الصف العاشر"}, "criteria": [{"code": "A.P1", "text": "وصف استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات الرقمية المحددة", "yesM": "لقد قمت بوصف استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات الرقمية المحددة", "noM": "لم تقم بوصف استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات الرقمية المحددة", "yesF": "لقد قمتِ بوصف استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات الرقمية المحددة", "noF": "لم تقومي بوصف استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات الرقمية المحددة"}, {"code": "A.P2", "text": "وصف كيفية تأثير تصميم وخصائص الرسوم الرقمية والرسوم المتحركة على فعالية المنتجات المحددة", "yesM": "لقد وصفت كيفية تأثير تصميم وخصائص الرسوم الرقمية والرسوم المتحركة على فعالية المنتجات المحددة", "noM": "لم تقم بوصف كيفية تأثير تصميم وخصائص الرسوم الرقمية والرسوم المتحركة على فعالية المنتجات المحددة", "yesF": "لقد وصفتِ كيفية تأثير تصميم وخصائص الرسوم الرقمية والرسوم المتحركة على فعالية المنتجات المحددة", "noF": "لم تقومي بوصف كيفية تأثير تصميم وخصائص الرسوم الرقمية والرسوم المتحركة على فعالية المنتجات المحددة"}, {"code": "A.M1", "text": "تقييم (Assess) فعالية الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "yesM": "لقد قمت بتقييم (Assess) فعالية الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "noM": "لم تقم بتقييم (Assess) فعالية الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "yesF": "لقد قمتِ بتقييم (Assess) فعالية الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "noF": "لم تقومي بتقييم (Assess) فعالية الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة"}, {"code": "A.D1", "text": "تقييم (Evaluate) فعالية استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "yesM": "لقد قمت بتقييم (Evaluate) فعالية استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "noM": "لم تقم بتقييم (Evaluate) فعالية استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "yesF": "لقد قمتِ بتقييم (Evaluate) فعالية استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "noF": "لم تقومي بتقييم (Evaluate) فعالية استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة"}]};
+function ensureUnit6(){if(db._unit6Seeded)return;db._unit6Seeded=true;
+const exists=db.assignments.some(x=>x.name===UNIT6_SEED.name||((x.settings||{}).unit||'').includes('الوحدة 6'));
+if(exists)return;
+const c=db.classes.find(x=>x.id==='grade10')||db.classes.find(x=>x.name==='الصف العاشر');if(!c)return;
+const empty=db.assignments.find(x=>x.classId===c.id&&!(x.criteria&&x.criteria.length)&&!(x.students||[]).some(st=>Object.keys(st.results||{}).length));
+const data={name:UNIT6_SEED.name,settings:structuredClone(UNIT6_SEED.settings),criteria:structuredClone(UNIT6_SEED.criteria),classId:c.id};
+if(empty){Object.assign(empty,data);
+if(db.currentAssignment===empty.id){db.settings=structuredClone(data.settings);db.criteria=structuredClone(data.criteria);db.currentClass=c.id}}
+else db.assignments.push({id:'unit6-grade10',...data,students:(c.students||[]).map(blankStudent)})}
 function ensureClasses(){repairAllStudents();ensureAssignmentsBase();if(!Array.isArray(db.classes))db.classes=[];
 ['الصف العاشر','الصف الحادي عشر','الصف الثاني عشر'].forEach((nm,i)=>{if(!db.classes.find(c=>c.name===nm))db.classes.splice(i,0,{id:'grade'+(10+i),name:nm,students:[]})});
 db.assignments.forEach(a=>{if(!a.classId||!db.classes.find(c=>c.id===a.classId)){
 const nm=(a.settings&&a.settings.className)||'';
 let c=nm?db.classes.find(x=>x.name===nm):null;
-if(!c){c={id:'c'+Date.now()+Math.floor(Math.random()*9999),name:nm||('صف: '+a.name),students:(a.students||[]).map(st=>({no:st.no,name:st.name,nameAr:st.nameAr||''}))};db.classes.push(c)}
+if(!c&&!nm)c=db.classes.find(x=>x.id==='grade12')||db.classes[0];
+if(!c){c={id:'c'+Date.now()+Math.floor(Math.random()*9999),name:nm,students:(a.students||[]).map(st=>({no:st.no,name:st.name,nameAr:st.nameAr||'',gender:st.gender||'M'}))};db.classes.push(c)}
 a.classId=c.id}});
+ensureUnit6();
 const isPlaceholder=a=>a.name==='واجب جديد'&&!(a.criteria&&a.criteria.length);
 const _curWasPlaceholder=db.assignments.some(a=>a.id===db.currentAssignment&&isPlaceholder(a));
 db.assignments=db.assignments.filter(a=>!isPlaceholder(a));
@@ -583,11 +624,11 @@ const _blank={};SET_FIELDS.forEach(([k])=>_blank[k]='');_blank.className=_c?_c.n
 db.settings=_blank;db.criteria=[];db.students=(_c?_c.students:[]).map(blankStudent)}}
 if(cur)db.currentClass=cur.classId}
 function currentClassObj(){ensureClasses();return db.classes.find(c=>c.id===db.currentClass)||db.classes[0]}
-function blankStudent(st){return{no:st.no,name:st.name,nameAr:st.nameAr||'',results:{},resub:{},general:'',resubGeneral:'',op1:'',op2:'',ivOpinion:'',ivAssessor:''}}
+function blankStudent(st){return{no:st.no,name:st.name,nameAr:st.nameAr||'',gender:st.gender||'M',results:{},resub:{},general:'',resubGeneral:'',op1:'',op2:'',ivOpinion:'',ivAssessor:''}}
 function syncRoster(){const c=currentClassObj();if(!c)return;
-c.students=db.students.map(st=>({no:st.no,name:st.name,nameAr:st.nameAr||''}));
+c.students=db.students.map(st=>({no:st.no,name:st.name,nameAr:st.nameAr||'',gender:st.gender||'M'}));
 db.assignments.filter(a=>a.classId===c.id&&a.id!==db.currentAssignment).forEach(a=>{
-a.students=c.students.map(r=>{const old=(a.students||[]).find(x=>x.no===r.no);return old?{...old,name:r.name,nameAr:r.nameAr}:blankStudent(r)})})}
+a.students=c.students.map(r=>{const old=(a.students||[]).find(x=>x.no===r.no);return old?{...old,name:r.name,nameAr:r.nameAr,gender:r.gender||old.gender||'M'}:blankStudent(r)})})}
 function switchClass(id){stashCurrent();
 const list=db.assignments.filter(x=>x.classId===id);
 const a=list.find(x=>x.name!=='واجب جديد')||list[0];
@@ -639,7 +680,7 @@ function deleteAssignment(){if(db.assignments.length<2)return alert('لا يمك
 const a=db.assignments.find(x=>x.id===db.currentAssignment);
 if(!confirm('حذف واجب «'+a.name+'» بمعاييره وتقييماته؟'))return;
 db.assignments=db.assignments.filter(x=>x.id!==a.id);loadAssignment(db.assignments[0])}
-function renderAll(){renderAssignments();renderStats();renderSettings();fillSelects();renderStudents();renderCriteria();renderGrade();renderResub();renderIV()}
+function renderAll(){sortCriteria();renderAssignments();renderStats();renderSettings();fillSelects();renderStudents();renderCriteria();renderGrade();renderResub();renderIV()}
 function toast(t){const d=document.createElement('div');d.className='toast ok';d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>d.remove(),3400)}
 ['asgMsg','setMsg','bulkMsg','gMsg','rMsg','ivMsg','xMsg'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>{if(el.textContent.trim())toast(el.textContent.trim())}).observe(el,{childList:true,characterData:true,subtree:true})});
 
