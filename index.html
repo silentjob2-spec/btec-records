@@ -16,7 +16,13 @@ label{font-size:13px;font-weight:bold;display:block;margin-bottom:5px}input,sele
 textarea{min-height:70px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:12px 0}
 table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd7e6;padding:8px;text-align:right;vertical-align:top;font-size:14px}th{background:#e7eef7}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.stat{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px #0001}.stat b{font-size:28px;display:block;color:#123a6d}
-.badge{padding:2px 10px;border-radius:20px;background:#e7eef7;font-weight:bold}.yes{background:#dff5e8;color:#146c43}.no{background:#fde3e0;color:#a93226}
+.badge{padding:2px 10px;border-radius:20px;background:#e7eef7;font-weight:bold}
+tr.grU td{background:#fdecea}tr.grP td{background:#e2f4e8}tr.grM td{background:#e3edfb}tr.grD td{background:#f1e6fa}tr.grNS td{background:#eceff1}tr.grProg td{background:#fef5e0}
+tr.grU td:first-child{border-right:8px solid #c0392b}tr.grP td:first-child{border-right:8px solid #1e8449}tr.grM td:first-child{border-right:8px solid #2471a3}tr.grD td:first-child{border-right:8px solid #7d3c98}tr.grNS td:first-child{border-right:8px solid #546e7a}tr.grProg td:first-child{border-right:8px solid #d4ac0d}
+tr.grU:hover td{background:#fadbd8}tr.grP:hover td{background:#cdeed8}tr.grM:hover td{background:#d0e2f8}tr.grD:hover td{background:#e6d4f5}tr.grNS:hover td{background:#dde3e6}tr.grProg:hover td{background:#fdeec3}
+.badge.grU{background:#c0392b;color:#fff}.badge.grP{background:#1e8449;color:#fff}.badge.grM{background:#2471a3;color:#fff}.badge.grD{background:#7d3c98;color:#fff}.badge.grNS{background:#546e7a;color:#fff}.badge.grProg{background:#d4ac0d;color:#fff}
+.stat.grU{background:#fdecea}.stat.grP{background:#e2f4e8}.stat.grM{background:#e3edfb}.stat.grD{background:#f1e6fa}.stat.grNS{background:#eceff1}.stat.grProg{background:#fef5e0}
+.stat.grU b{color:#c0392b}.stat.grP b{color:#1e8449}.stat.grM b{color:#2471a3}.stat.grD b{color:#7d3c98}.stat.grNS b{color:#546e7a}.stat.grProg b{color:#9a7d0a}.yes{background:#dff5e8;color:#146c43}.no{background:#fde3e0;color:#a93226}
 h2{margin-top:0;color:#123a6d}.hint{color:#5a6b82;font-size:13px;line-height:1.8}.crit td:first-child{font-weight:bold;white-space:nowrap}
 @media(max-width:700px){table{font-size:12px}th,td{padding:5px}}
 .lvlP{background:#8fd6a8!important}.lvlM{background:#8fb8f2!important}.lvlD{background:#c99bf0!important}
@@ -108,7 +114,23 @@ button:hover{transform:translateY(-1px)}
 .creditTitle{font-size:11px}
 .creditSchool{font-size:11.5px}
 .creditPhone{font-size:13px;padding:3px 14px;margin-top:6px}
-</style></head><body><div id="visitCounter" style="position:fixed;top:14px;left:14px;z-index:9999;background:linear-gradient(135deg,#0b3b66,#0e7490);color:#fff;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.25);border:1px solid rgba(245,197,66,.6)">👥 عدد الزوار: …</div>
+.classChips{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;background:#eef4fb;border:1px solid #d7e5f5;border-radius:14px;padding:12px 14px;margin:12px 0}.selGroup{display:flex;flex-direction:column;gap:6px}.selGroup .chipLbl{font-size:13px;color:#64748b}.selGroup select{width:100%!important;min-width:260px}.classBtns{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:700px){.selGroup{flex:1 1 100%}.selGroup select{min-width:0}}
+
+#mobileNotice{position:fixed;right:14px;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;max-width:540px;margin:0 auto;background:linear-gradient(135deg,#0b2a52,#123a6d 55%,#0f766e);color:#fff;border:1px solid rgba(245,197,66,.65);border-radius:18px;box-shadow:0 14px 38px rgba(2,20,45,.45);padding:14px 16px;display:none;font-family:inherit}
+#mobileNotice.show{display:flex;gap:12px;align-items:flex-start;animation:mnUp .55s cubic-bezier(.2,.9,.3,1.15)}
+#mobileNotice.hide{transition:transform .45s,opacity .45s;transform:translateY(135%);opacity:0}
+@keyframes mnUp{from{transform:translateY(135%);opacity:0}to{transform:none;opacity:1}}
+.mnIcon{font-size:25px;background:rgba(255,255,255,.14);border:1px solid rgba(245,197,66,.55);width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.mnBody{flex:1;min-width:0}
+.mnTitle{font-weight:900;font-size:16px;color:#f5c542;margin-bottom:3px}
+.mnText{font-size:13.5px;line-height:1.85;color:#eaf2fb}
+.mnBtn{margin-top:9px;background:linear-gradient(135deg,#f5c542,#e8a812);color:#3a2a00;border:none;border-radius:999px;padding:7px 20px;font-weight:900;font-size:13.5px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.mnClose{background:rgba(255,255,255,.14);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;flex:0 0 auto;line-height:1}
+.mnBar{height:3px;background:rgba(255,255,255,.18);border-radius:3px;margin-top:11px;overflow:hidden}
+.mnBar i{display:block;height:100%;background:#f5c542;transform-origin:right;animation:mnBar 9s linear forwards}
+@keyframes mnBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media print{#mobileNotice{display:none!important}}
+</style></head><body>
 <div class="app">
 <aside class="side" id="side">
 <div class="brand"><div class="logo">B</div><div><b>منصة تقييم BTEC</b><small>إدخال واحد يولّد كل النماذج</small></div></div>
@@ -127,7 +149,7 @@ button:hover{transform:translateY(-1px)}
 </div>
 </aside>
 <div class="mainwrap">
-<header><div style="display:flex;align-items:center;gap:12px"><button class="burger" onclick="document.getElementById('side').classList.toggle('open')">☰</button><div><h1 id="pageTitle">لوحة التحكم</h1><small id="crumb"></small></div></div></header>
+<header style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:12px"><button class="burger" onclick="document.getElementById('side').classList.toggle('open')">☰</button><div><h1 id="pageTitle">لوحة التحكم</h1><small id="crumb"></small></div></div><div id="visitorCounter" title="عدد زوار المنصة" style="background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(37,99,235,.35);white-space:nowrap">👥 عدد الزوار: …</div></header>
 <main>
 <section id="s-dashboard"><div class="classChips" id="dashChips"></div>
 <div class="stats" id="stats" style="margin-top:14px"></div>
@@ -149,18 +171,17 @@ button:hover{transform:translateY(-1px)}
 <div><label>عنوان البرنامج</label><input id="newProgram" placeholder="شهادات Pearson BTEC International من المستوى 3 في تكنولوجيا المعلومات"></div>
 <div><label>رقم الوحدة وعنوانها</label><input id="newUnit" placeholder="الوحدة 11: الأمن السيبراني وإدارة الحوادث"></div>
 <div><label>عنوان الواجب</label><input id="newAssignment" placeholder="عنوان الواجب الجديد"></div>
-<div><label>الصف / الشعبة</label><select id="newClass" onchange="updateNewStudentsNote()"></select></div> <div><label>طلاب هذا الواجب</label><div id="newStudentsNote" style="padding:10px 12px;background:#fff;border:1px solid #cfe3d4;border-radius:10px;font-weight:700"></div></div>
+<div><label>الصف / الشعبة</label><select id="newClass" onchange="updateNewStudentsNote()"></select></div>
 </div>
 <div class="row"><button class="ok" onclick="addAssignmentFromForm()">+ إضافة الوحدة والواجب</button><span id="asgMsg"></span></div>
 </div></div>
 
 <div class="sub sub2"><h3>٢) اختيار الواجب الذي ستعمل عليه</h3>
 <div class="grid"><div><label>الصف / الشعبة</label><select id="classSelect" onchange="switchClass(this.value)"></select></div>
-<div><label>واجب هذا الصف</label><select id="assignmentSelect" onchange="switchAssignment(this.value)"></select></div></div>
-<div class="row"><button class="ok" onclick="addClass()">+ صف جديد</button><button class="ghost" onclick="renameClass()">تسمية الصف الحالي</button></div>
-<div class="row"><label style="margin:0">نقل هذا الواجب وطلابه إلى:</label><select id="moveClassSelect" style="width:auto;min-width:200px"></select><button onclick="moveAssignmentToClass()">نقل</button>
-<button class="danger" onclick="deleteAssignment()">حذف الواجب المختار</button></div>
-<p class="hint" id="currentSummary" style="font-weight:bold"></p></div>
+<div><label>الوحدة</label><select id="unitSelect" onchange="switchUnit(this.value)"></select></div><div><label>واجب هذه الوحدة</label><select id="assignmentSelect" onchange="switchAssignment(this.value)"></select><button onclick="renameAssignment()" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-size:19px;font-weight:900;padding:12px 20px;width:100%;margin-top:10px;border-radius:14px;border:3px solid #fff;box-shadow:0 6px 18px rgba(234,88,12,.45);cursor:pointer">✏️ تسمية الواجب الحالي</button></div></div>
+<div class="row"></div>
+<div class="row"></div>
+</div>
 
 <div class="sub sub3"><h3>٣) تعديل بيانات الواجب المختار</h3>
 <p class="hint">اسم المقيّم والمدققون والتواريخ الخاصة بهذا الواجب فقط.</p>
@@ -183,18 +204,11 @@ button:hover{transform:translateY(-1px)}
 <input id="search" placeholder="بحث بالاسم أو الرقم..." oninput="renderStudents()"> <button class="danger" onclick="delAllStudents()">حذف جميع طلاب هذا الصف</button>
 <div id="studentsTable"></div></section>
 
-<section id="s-criteria"><p class="hint" id="critContext" style="font-size:16px;font-weight:bold"></p><h2>مكتبة المعايير</h2><p class="hint">عدّل نص المعيار وتعليقي التحقيق وعدم التحقيق، أو أضف معيارًا جديدًا. تعديل تعليق طالب معين لا يغيّر المكتبة.</p>
-<div class="grid">
-<div><label>رمز المعيار</label><input id="cCode" placeholder="A.P1"></div>
-<div><label>نص المعيار</label><input id="cText"></div>
-<div><label>تعليق عند التحقيق</label><textarea id="cYesM"></textarea></div>
-<div><label>تعليق عند عدم التحقيق</label><textarea id="cNoM"></textarea></div><div><label>تعليق التحقيق (أنثى) — اتركه فارغًا للتأنيث التلقائي</label><textarea id="cYesF"></textarea></div><div><label>تعليق عدم التحقيق (أنثى) — اتركه فارغًا للتأنيث التلقائي</label><textarea id="cNoF"></textarea></div>
-
-</div><div class="row"><button onclick="addCriterion()">حفظ المعيار في المكتبة</button></div>
+<section id="s-criteria"><div class="classChips" id="critChips"></div><p class="hint" id="critContext" style="font-size:16px;font-weight:bold"></p><h2>مكتبة المعايير</h2><p class="hint">عدّل أي معيار مباشرة داخل الجدول، وأضف معيارًا جديدًا من الصف الأخير. تعديل تعليق طالب معين لا يغيّر المكتبة. <b id="critSaved" style="color:#15803d"></b></p>
 <div id="criteriaTable"></div></section>
 
-<section id="s-grade"><h2>تقييم الطالب — التسليم الأول</h2>
-<div class="grid"><div><label>اختر الطالب</label><select id="gStudent" onchange="renderGrade()"></select></div>
+<section id="s-grade"><h2>تقييم الطالب — التسليم الأول</h2><div class="classChips" id="gradeChips"></div>
+<div class="grid"><div><label>اختر الطالب</label><div style="display:flex;gap:8px;align-items:stretch"><select id="gStudent" onchange="renderGrade()" style="flex:1"></select><button id="nsBtn" type="button" onclick="toggleNS()" title="الطالب لم يسلّم" style="white-space:nowrap;font-weight:800;border-radius:10px;padding:0 18px;cursor:pointer">NS لم يسلّم</button></div></div>
 <div><label>التقدير المحسوب</label><input id="gGrade" readonly></div>
 <div><label>المعايير الممنوحة</label><input id="gAwarded" readonly></div></div><p id="gReason" class="hint" style="margin:6px 0 0;font-weight:bold"></p>
 <div id="gradeTable"></div>
@@ -206,7 +220,7 @@ button:hover{transform:translateY(-1px)}
 <button class="ok" onclick="saveGrade()">حفظ التقييم</button><span id="gMsg"></span></div>
 <h3>ملخص التقييمات</h3><div id="summary"></div></section>
 
-<section id="s-resub"><h2>إعادة التسليم / إعادة التقديم</h2>
+<section id="s-resub"><h2>إعادة التسليم / إعادة التقديم</h2><div class="classChips" id="resubChips"></div>
 <p class="hint">تظهر هنا تلقائيًا فقط المعايير غير المحققة في التسليم الأول.</p>
 <div class="grid"><div><label>اختر الطالب</label><select id="rStudent" onchange="renderResub()"></select></div>
 <div><label>التقدير بعد إعادة التسليم</label><input id="rGrade" readonly></div></div>
@@ -214,7 +228,7 @@ button:hover{transform:translateY(-1px)}
 <label style="margin-top:12px">التعليق العام لإعادة التسليم</label><textarea id="rGeneral"></textarea>
 <div class="row"><button class="ok" onclick="saveResub()">حفظ إعادة التسليم</button><span id="rMsg"></span></div></section>
 
-<section id="s-iv"><h2>التدقيق الداخلي لقرارات التقييم</h2>
+<section id="s-iv"><h2>التدقيق الداخلي لقرارات التقييم</h2><div class="classChips" id="ivChips"></div>
 <div class="grid"><div><label>اختر الطالب</label><select id="ivStudent" onchange="renderIV()"></select></div></div>
 <div id="ivBody"></div>
 <div class="grid" style="margin-top:12px">
@@ -229,10 +243,10 @@ button:hover{transform:translateY(-1px)}
 <div id="wordResults"></div>
 </section>
 
-<section id="s-export"><h2>استخراج سجلات التقييم</h2>
+<section id="s-export"><h2>استخراج سجلات التقييم</h2><div class="classChips" id="exportChips"></div>
 <p class="hint">يعبّئ البيانات داخل نموذج Pearson الأصلي نفسه دون تغيير شكله. يمكن استخراج كل سجل وحده أو السجلين معًا في ملف واحد. تُعبّأ خانة توقيع الطالب باسم الطالب وخانة توقيع المقيّم باسمه.</p>
 <div class="grid">
-<div><label>نوع السجل</label><select id="xType"><option value="first">سجل التقييم – التسليم</option><option value="resub">سجل إعادة التسليم</option><option value="both">سجل التسليم وإعادة التسليم معًا في ملف واحد</option><option value="iv">التدقيق الداخلي</option><option value="ivResub">التدقيق الداخلي لإعادة التسليم</option></select></div>
+<div><label>نوع السجل</label><select id="xType"><option value="first">سجل التقييم – التسليم</option><option value="resub">سجل إعادة التسليم</option><option value="both">سجل التسليم وإعادة التسليم معًا في ملف واحد</option><option value="firstIv">سجل التقييم والتدقيق الداخلي (ملفان منفصلان)</option><option value="iv">التدقيق الداخلي</option><option value="ivResub">التدقيق الداخلي لإعادة التسليم</option></select></div>
 <div><label>النطاق</label><select id="xScope" onchange="document.getElementById('xStudentWrap').style.display=this.value=='one'?'block':'none'"><option value="all">جميع الطلاب</option><option value="one">طالب محدد</option></select></div>
 <div id="xStudentWrap" style="display:none"><label>الطالب</label><select id="xStudent"></select></div>
 </div>
@@ -244,12 +258,12 @@ button:hover{transform:translateY(-1px)}
 <script>
 const lvl=c=>/\.P\d/.test(c)?'lvlP':/\.M\d/.test(c)?'lvlM':/\.D\d/.test(c)?'lvlD':'';
 const LEGEND='<div class="legend"><span class="lvlP">معايير P النجاح</span><span class="lvlM">معايير M التفوق</span><span class="lvlD">معايير D الامتياز</span></div>';
-const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PW='PayWave Retail Solutions', CW='Clearwater Aquatics Group';
 function feminizeComment(t){return String(t||'')
 .replace(/لقد (شرحت|قمت|وضعت|وصفت|قدمت|أنجزت|حللت|قيّمت|قيمت|نفذت|صممت|أعددت|كتبت)(?![\u0600-\u06FF])/g,'لقد $1ِ')
 .replace(/لم (تشرح|تضع|تقدم|تصف|تنجز|تحلل|تنفذ|تصمم|تكتب)(?![\u0600-\u06FF])/g,'لم $1ي')
-.replace('لم تقم','لم تقومي').replace('لم تعدّ','لم تعدّي').replace('لم تعد','لم تعدي')}
+.replace(/لم تقم(?![\u0600-\u06FF])/g,'لم تقومي').replace(/لم تعدّ(?![\u0600-\u06FF])/g,'لم تعدّي').replace(/لم تعد(?![\u0600-\u06FF])/g,'لم تعدي')}
 function crit(code,text,ym,nm){return{code,text,yesM:ym,noM:nm,yesF:feminizeComment(ym),noF:feminizeComment(nm)}}
 const DEF_CRITERIA=[
 crit('A.P1','شرح تهديدات الأمن السيبراني',`لقد شرحت تهديدات الأمن السيبراني المختلفة التي يمكن أن تؤثر في أنظمة تكنولوجيا المعلومات في شركة ${PW}`,`لم تشرح تهديدات الأمن السيبراني المختلفة التي يمكن أن تؤثر في أنظمة تكنولوجيا المعلومات في شركة ${PW}`),
@@ -269,37 +283,43 @@ crit('CD.D2','تقييم خطة الأمن السيبراني',`لقد قمت ب
 const SET_FIELDS=[['program','عنوان البرنامج','شهادات Pearson BTEC International من المستوى 3 في تكنولوجيا المعلومات'],['unit','رقم الوحدة وعنوانها','الوحدة 11: الأمن السيبراني وإدارة الحوادث'],['assignment','عنوان الواجب','شركة زيرو لوك سايبر ZeroLock Cyber'],['className','الصف / الشعبة',''],['gender','جنس طلاب هذا الواجب','ذكر'],['assessor','اسم المُقيّم','إياد خضر'],['iv','اسم المدقق الداخلي',''],['leadIv','اسم المدقق الداخلي الرئيسي',''],['issued','تاريخ تسليم المهمة للطالب','8/11/2026'],['deadline','الموعد النهائي لاستلام المهمة','12/11/2026'],['submitted','تاريخ التسليم الفعلي','12/11/2026'],['feedback','تاريخ إعطاء التغذية الراجعة','22/11/2026'],['resubDate','تاريخ إعادة التسليم','23/11/2026'],['resubFeedback','تغذية إعادة التسليم الراجعة','26/11/2026'],['extension','تمديد بظروف مخففة؟ (لم يحدد/نعم/لا)','لا'],['generalDefault','تعليقات عامة افتراضية','']];
 let db;
 try{db=JSON.parse(localStorage.getItem('btec_platform_v1'))}catch(e){}
-if(!db){db={settings:{},criteria:DEF_CRITERIA,students:[],_freshDefault:true};
-}
+if(!db){db={settings:{},criteria:DEF_CRITERIA,students:[]}}
 SET_FIELDS.forEach(([k,,d])=>{if(db.settings[k]==null)db.settings[k]=d});
+if(!db._sampleAhmadRemoved49){db._sampleAhmadRemoved49=1;const isSampleAhmad=st=>st&&st.no==='UD89898'&&(String(st.name||'').toUpperCase().includes('AHMAD BANI KHALED')||String(st.nameAr||'').includes('أحمد بني خالد'));if(Array.isArray(db.students))db.students=db.students.filter(st=>!isSampleAhmad(st));(db.assignments||[]).forEach(a=>{if(Array.isArray(a.students))a.students=a.students.filter(st=>!isSampleAhmad(st))});(db.classes||[]).forEach(c=>{if(Array.isArray(c.students))c.students=c.students.filter(st=>!isSampleAhmad(st))})}
 let storageWarned=false;
 const SNAP_KEY='btec_platform_v1_snapshot';
 function takeSnapshot(silent=false){try{localStorage.setItem(SNAP_KEY,JSON.stringify(db));if(!silent)alert('تم حفظ لقطة سريعة للبيانات بنجاح ✓')}catch(e){if(!silent)alert('تعذّر حفظ اللقطة السريعة: مساحة التخزين ممتلئة')}}
 function undoSnapshot(){try{const raw=localStorage.getItem(SNAP_KEY);if(!raw)return alert('لا توجد لقطة سريعة متاحة للتراجع.');const prev=JSON.parse(raw);if(!prev.students||!prev.criteria)return alert('اللقطة المحفوظة غير صالحة.');if(confirm('استعادة آخر لقطة سريعة؟ سيُستبدل الوضع الحالي.')){db=prev;save();renderAll()}}catch(e){alert('تعذّر استعادة اللقطة السريعة.')}}
 const save=()=>{try{stashCurrent();const data=JSON.stringify(db);localStorage.setItem('btec_platform_v1',data);const usedKB=Math.round((data.length*2)/1024);if(usedKB>3500&&!storageWarned){storageWarned=true;alert('تنبيه: اقتربت مساحة التخزين المحلية (localStorage) من الحد الأقصى (~'+usedKB+' KB). يُنصح بتصدير نسخة احتياطية JSON.')}}catch(e){alert('خطأ: مساحة التخزين المحلية ممتلئة! يرجى تصدير نسخة احتياطية JSON فوراً.')};renderStats()};
 const stu=no=>db.students.find(s=>s.no===no);
-function gradeDetails(results){
+function gradeDetails(results,student){
 const p=db.criteria.filter(c=>/\.P\d/.test(c.code)),m=db.criteria.filter(c=>/\.M\d/.test(c.code)),d=db.criteria.filter(c=>/\.D\d/.test(c.code));
 const missing=a=>a.filter(c=>(results[c.code]||{}).status!=='yes').map(c=>c.code);
 const mp=missing(p),mm=missing(m),md=missing(d);
-const anyEval=db.criteria.some(c=>['yes','no'].includes((results[c.code]||{}).status));
+const anyEval=db.criteria.some(c=>['yes','no','ns'].includes((results[c.code]||{}).status));
+const allNS=(student&&student.ns)||(db.criteria.length&&db.criteria.every(c=>(results[c.code]||{}).status==='ns'));
 let grade='لم يقيّم',reason='لم يُقيّم أي معيار بعد';
-if(p.length&&!mp.length&&m.length&&!mm.length&&d.length&&!md.length){grade='D';reason='تم تحقيق جميع معايير النجاح والتفوق والامتياز'}
+if(allNS){grade='NS';reason='لم يسلّم الطالب (NS)'}
+else if(p.length&&!mp.length&&m.length&&!mm.length&&d.length&&!md.length){grade='D';reason='تم تحقيق جميع معايير النجاح والتفوق والامتياز'}
 else if(p.length&&!mp.length&&m.length&&!mm.length){grade='M';reason=md.length?'ينقص للامتياز (D): '+md.join('، '):'تم تحقيق جميع معايير النجاح والتفوق'}
 else if(p.length&&!mp.length){grade='P';reason=mm.length?'ينقص للتفوق (M): '+mm.join('، '):'تم تحقيق جميع معايير النجاح'}
-else if(p.some(c=>(results[c.code]||{}).status==='no')){grade='U';reason='معايير نجاح (P) غير محققة: '+p.filter(c=>(results[c.code]||{}).status==='no').map(c=>c.code).join('، ')}
+else if(p.some(c=>['no','ns'].includes((results[c.code]||{}).status))){grade='U';reason='معايير نجاح (P) غير محققة: '+p.filter(c=>['no','ns'].includes((results[c.code]||{}).status)).map(c=>c.code+((results[c.code]||{}).status==='ns'?' (NS لم يسلّم)':'')).join('، ')}
 else if(anyEval){grade='قيد التقييم';reason='معايير نجاح (P) لم تُقيّم بعد: '+mp.join('، ')}
 return{grade,reason,missingP:mp,missingM:mm,missingD:md}}
-function gradeOf(results){return gradeDetails(results).grade}
+function gradeOf(results,student){return gradeDetails(results,student).grade} const gradeCls=g=>['U','P','M','D','NS'].includes(g)?'gr'+g:g==='قيد التقييم'?'grProg':'';
+function gradeMerged(s){return gradeOf(mergedResults(s),Object.values(s.resub||{}).some(r=>r.status)?null:s)}
+function toggleNS(){const s=stu($('gStudent').value);if(!s)return;collect('g','results',s);s.ns=!s.ns;save();renderAll()}
 function mergedResults(s){return{...s.results,...Object.fromEntries(Object.entries(s.resub||{}).filter(([,v])=>v.status))}}
 const TABS=[['dashboard','لوحة التحكم'],['settings','بيانات الواجب'],['students','إدارة الطلاب'],['criteria','إدارة المعايير'],['grade','تقييم الطلاب'],['resub','إعادة التسليم'],['iv','التدقيق الداخلي'],['export','استخراج سجلات التقييم'],['word','قراءة سجلات من خارج الموقع']];
 const ICONS={dashboard:'📊',settings:'⚙️',students:'👥',criteria:'🎯',grade:'📝',resub:'🔄',iv:'🔍',word:'📥',export:'📄'};
 $('nav').innerHTML=TABS.map(([k,t])=>`<button id="nav-${k}" onclick="tab('${k}')"><span class="ic">${ICONS[k]||''}</span>${t}</button>`).join('');
 function tab(k){TABS.forEach(([x,t])=>{$('s-'+x).classList.toggle('on',x===k);const b=$('nav-'+x);if(b)b.classList.toggle('on',x===k);if(x===k)$('pageTitle').textContent=t});document.getElementById('side').classList.remove('open');renderAll()}
-function renderStats(){const g={U:0,P:0,M:0,D:0};db.students.forEach(s=>{const x=gradeOf(s.results||{});if(g[x]!=null)g[x]++});
-$('stats').innerHTML=[['الطلاب المسجلون',db.students.length],['المعايير المضافة',db.criteria.length],['ملفات جاهزة',db.students.length],['U',g.U],['P',g.P],['M',g.M],['D',g.D]].map(([t,n])=>`<div class="stat">${t}<b>${n}</b></div>`).join('');
+function renderStats(){const g={U:0,P:0,M:0,D:0,NS:0};db.students.forEach(s=>{const x=gradeOf(s.results||{},s);if(g[x]!=null)g[x]++});
+const _done=db.students.filter(st=>st.ns||(db.criteria.length&&db.criteria.every(c=>((st.results||{})[c.code]||{}).status))).length;
+const _prog=db.students.filter(st=>!st.ns&&db.criteria.some(c=>((st.results||{})[c.code]||{}).status)&&!db.criteria.every(c=>((st.results||{})[c.code]||{}).status)).length;
+$('stats').innerHTML=[['الطلاب المسجلون',db.students.length],['المعايير المضافة',db.criteria.length],['قيد التقييم',_prog],['ملفات جاهزة',_done],['U',g.U],['P',g.P],['M',g.M],['D',g.D],['NS',g.NS]].map(([t,n])=>`<div class="stat ${gradeCls(t)}">${t}<b>${n}</b></div>`).join('');
 const dc=$('dashContext');if(dc)dc.textContent='تعمل الآن على: '+((db.settings.className)?db.settings.className+' | ':'')+(db.settings.unit||'')+' | '+(db.settings.assignment||'');
-const ds=$('dashStudents');if(ds)ds.innerHTML=db.students.length?db.students.map(st=>{const done=db.criteria.filter(c=>((st.results||{})[c.code]||{}).status==='yes').length;const hasResub=Object.values(st.resub||{}).some(v=>v&&v.status);return `<tr><td>${esc(st.no)}</td><td>${esc(st.nameAr||st.name)}</td><td><span class="badge">${gradeOf(st.results||{})}</span></td><td>${hasResub?'<span class="badge">'+gradeOf(mergedResults(st))+'</span>':''}</td><td>${done} من ${db.criteria.length}</td></tr>`}).join(''):'<tr><td colspan="5">لا يوجد طلاب بعد</td></tr>'}
+const ds=$('dashStudents');if(ds)ds.innerHTML=db.students.length?db.students.map(st=>{const done=db.criteria.filter(c=>((st.results||{})[c.code]||{}).status==='yes').length;const hasResub=Object.values(st.resub||{}).some(v=>v&&v.status);const gr=gradeOf(st.results||{},st),gr2=hasResub?gradeMerged(st):'';return `<tr class="${gradeCls(gr2||gr)}"><td>${esc(st.no)}</td><td>${esc(st.nameAr||st.name)}</td><td><span class="badge ${gradeCls(gr)}">${gr}</span></td><td>${hasResub?'<span class="badge '+gradeCls(gr2)+'">'+gr2+'</span>':''}</td><td>${done} من ${db.criteria.length}</td></tr>`}).join(''):'<tr><td colspan="5">لا يوجد طلاب بعد</td></tr>'}
 function renderSettings(){ensureAssignments();
 const a=db.assignments.find(x=>x.id===db.currentAssignment);
 const sum=$('currentSummary');if(sum)sum.textContent=a?('تعمل الآن على: '+(db.settings.program||'')+' | '+(db.settings.unit||'')+' | '+(db.settings.assignment||a.name)+' — '+db.criteria.length+' معيارًا'):'';
@@ -327,7 +347,7 @@ function fillSelects(){const o=db.students.map(s=>`<option value="${esc(s.no)}">
 ['gStudent','rStudent','ivStudent','xStudent'].forEach(id=>{const v=$(id).value;$(id).innerHTML=o;if(stu(v))$(id).value=v})}
 function renderStudents(){const q=($('search').value||'').toLowerCase();
 $('studentsTable').innerHTML=`<table><tr><th>رقم التسجيل</th><th>الاسم</th><th>الاسم بالعربية</th><th>حقق</th><th>التقدير</th><th>بعد الإعادة</th><th>إجراءات</th></tr>`+
-db.students.filter(s=>(s.name+s.no+(s.nameAr||'')).toLowerCase().includes(q)).map(s=>`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td>${esc(s.nameAr)}</td><td>${Object.values(s.results||{}).filter(r=>r.status==='yes').length}/${db.criteria.length}</td><td><span class="badge">${gradeOf(s.results||{})}</span></td><td>${Object.values(s.resub||{}).some(r=>r.status)?`<span class="badge">${gradeOf(mergedResults(s))}</span>`:''}</td><td><button class="ghost" onclick="delStudent('${esc(s.no)}')">حذف</button></td></tr>`).join('')+'</table>'}
+db.students.filter(s=>(s.name+s.no+(s.nameAr||'')).toLowerCase().includes(q)).map(s=>{const gr=gradeOf(s.results||{},s),hasR=Object.values(s.resub||{}).some(r=>r.status),gr2=hasR?gradeMerged(s):'';return `<tr class="${gradeCls(gr2||gr)}"><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td>${esc(s.nameAr)}</td><td>${Object.values(s.results||{}).filter(r=>r.status==='yes').length}/${db.criteria.length}</td><td><span class="badge ${gradeCls(gr)}">${gr}</span></td><td>${hasR?`<span class="badge ${gradeCls(gr2)}">${gr2}</span>`:''}</td><td><button class="ghost" onclick="delStudent(${esc(JSON.stringify(s.no))})">حذف</button></td></tr>`}).join('')+'</table>'}
 function addStudent(){const no=$('stNo').value.trim(),name=$('stName').value.trim();if(!no||!name)return alert('أدخل الرقم والاسم');
 if(stu(no))return alert('رقم التسجيل موجود مسبقًا');
 db.students.push({no,name,nameAr:$('stNameAr').value.trim(),gender:db.settings.gender==='أنثى'?'F':'M',results:{},resub:{}});
@@ -353,19 +373,25 @@ function download(name,content,type='text/plain;charset=utf-8'){const a=document
 const csvTemplate=()=>download('students_template.csv','رقم التسجيل,اسم الطالب,الاسم بالعربية,\nUD00000,STUDENT NAME,اسم الطالب\n','text/csv;charset=utf-8');
 function importCSV(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const[a,s]=parseLines(t);save();renderAll();$('bulkMsg').textContent=`استُورد ${a} وتُجاهل ${s}`})}
 function exportCSV(){download('btec_students.csv','رقم التسجيل,اسم الطالب,التقدير,بعد الإعادة,'+db.criteria.map(c=>c.code).join(',')+'\n'+
-db.students.map(s=>[s.no,'"'+s.name+'"',gradeOf(s.results||{}),gradeOf(mergedResults(s)),...db.criteria.map(c=>((s.results||{})[c.code]||{}).status==='yes'?'نعم':((s.results||{})[c.code]||{}).status==='no'?'لا':'')].join(',')).join('\n'),'text/csv;charset=utf-8')}
+db.students.map(s=>[s.no,'"'+s.name+'"',gradeOf(s.results||{},s),gradeMerged(s),...db.criteria.map(c=>((s.results||{})[c.code]||{}).status==='yes'?'نعم':((s.results||{})[c.code]||{}).status==='no'?'لا':'')].join(',')).join('\n'),'text/csv;charset=utf-8')}
+function critSaved(){save();const e=$('critSaved');if(e)e.textContent='— تم الحفظ تلقائيًا ✓'}
 function renderCriteria(){const _a=(db.assignments||[]).find(x=>x.id===db.currentAssignment);const _c=$('critContext');if(_c)_c.textContent='معايير واجب: '+(_a?_a.name:'')+(db.settings.unit?' | '+db.settings.unit:'')+' ('+db.criteria.length+' معيارًا) — عدّل الموجود أو أضف معيارًا جديدًا لهذا الواجب فقط';$('criteriaTable').innerHTML=LEGEND+'<table><tr><th>الرمز</th><th>نص المعيار</th><th>تعليق التحقيق (ذكر)</th><th>تعليق عدم التحقيق (ذكر)</th><th>تعليق التحقيق (أنثى)</th><th>تعليق عدم التحقيق (أنثى)</th><th></th></tr>'+
-db.criteria.map((c,i)=>`<tr class="${lvl(c.code)}"><td>${esc(c.code)}</td><td><input value="${esc(c.text)}" onchange="db.criteria[${i}].text=this.value;save()"></td>
-<td><textarea onchange="db.criteria[${i}].yesM=this.value;save()">${esc(c.yesM)}</textarea></td>
-<td><textarea onchange="db.criteria[${i}].noM=this.value;save()">${esc(c.noM)}</textarea></td>
-<td><textarea onchange="db.criteria[${i}].yesF=this.value;save()">${esc((c.yesF&&c.yesF!==c.yesM)?c.yesF:feminizeComment(c.yesM))}</textarea></td>
-<td><textarea onchange="db.criteria[${i}].noF=this.value;save()">${esc((c.noF&&c.noF!==c.noM)?c.noF:feminizeComment(c.noM))}</textarea></td>
-<td><button class="danger" onclick="if(confirm('حذف المعيار؟')){db.criteria.splice(${i},1);save();renderAll()}">حذف</button></td></tr>`).join('')+'</table>'}
-function addCriterion(){const code=$('cCode').value.trim();if(!code)return alert('أدخل رمز المعيار');
-const c={code,text:$('cText').value,yesM:$('cYesM').value,noM:$('cNoM').value,yesF:($('cYesF')&&$('cYesF').value.trim())||feminizeComment($('cYesM').value),noF:($('cNoF')&&$('cNoF').value.trim())||feminizeComment($('cNoM').value)};
-const i=db.criteria.findIndex(x=>x.code===code);i>=0?db.criteria[i]=c:db.criteria.push(c);save();renderAll();['cCode','cText','cYesM','cNoM','cYesF','cNoF'].forEach(id=>{if($(id))$(id).value=''});['cCode'].forEach(id=>$(id).value='');$('cCode').focus()}
+db.criteria.map((c,i)=>`<tr class="${lvl(c.code)}"><td>${esc(c.code)}</td><td><input value="${esc(c.text)}" oninput="db.criteria[${i}].text=this.value;critSaved()"></td>
+<td><textarea oninput="db.criteria[${i}].yesM=this.value;critSaved()">${esc(c.yesM)}</textarea></td>
+<td><textarea oninput="db.criteria[${i}].noM=this.value;critSaved()">${esc(c.noM)}</textarea></td>
+<td><textarea oninput="db.criteria[${i}].yesF=this.value;critSaved()">${esc((c.yesF&&c.yesF!==c.yesM)?c.yesF:feminizeComment(c.yesM))}</textarea></td>
+<td><textarea oninput="db.criteria[${i}].noF=this.value;critSaved()">${esc((c.noF&&c.noF!==c.noM)?c.noF:feminizeComment(c.noM))}</textarea></td>
+<td><button class="danger" onclick="if(confirm('حذف المعيار؟')){db.criteria.splice(${i},1);save();renderAll()}">حذف</button></td></tr>`).join('')
++'<tr style="background:#fff7e6"><td><input id="nCode" placeholder="B.P3"></td><td><input id="nText" placeholder="نص المعيار الجديد"></td>'
++'<td><textarea id="nYesM" placeholder="تعليق التحقيق (ذكر)"></textarea></td><td><textarea id="nNoM" placeholder="تعليق عدم التحقيق (ذكر)"></textarea></td>'
++'<td><textarea id="nYesF" placeholder="اتركه فارغًا للتأنيث التلقائي"></textarea></td><td><textarea id="nNoF" placeholder="اتركه فارغًا للتأنيث التلقائي"></textarea></td>'
++'<td><button class="ok" onclick="addCriterion()">+ إضافة</button></td></tr></table>'}
+function addCriterion(){const code=$('nCode').value.trim();if(!code)return alert('أدخل رمز المعيار');
+const c={code,text:$('nText').value,yesM:$('nYesM').value,noM:$('nNoM').value,yesF:($('nYesF')&&$('nYesF').value.trim())||feminizeComment($('nYesM').value),noF:($('nNoF')&&$('nNoF').value.trim())||feminizeComment($('nNoM').value)};
+const i=db.criteria.findIndex(x=>x.code===code);i>=0?db.criteria[i]=c:db.criteria.push(c);save();renderAll();['nCode','nText','nYesM','nNoM','nYesF','nNoF'].forEach(id=>{if($(id))$(id).value=''});['nCode'].forEach(id=>$(id).value='');$('nCode').focus()}
 function commentFor(c,s,status){if(!status)return'';
 const fem=db.settings.gender?db.settings.gender==='أنثى':(s&&s.gender==='F');
+if(status==='ns')return fem?'لم تسلّمي هذا الجزء (NS).':'لم تسلّم هذا الجزء (NS).';
 if(status==='yes')return fem?((c.yesF&&c.yesF!==c.yesM)?c.yesF:feminizeComment(c.yesM)):c.yesM;
 return fem?((c.noF&&c.noF!==c.noM)?c.noF:feminizeComment(c.noM)):c.noM}
 function setGender(no,g){const st=stu(no);if(!st)return;st.gender=g;
@@ -375,7 +401,7 @@ function setGender(no,g){const st=stu(no);if(!st)return;st.gender=g;
 if(r&&r.status&&(r.comment===c.yesM||r.comment===c.noM||r.comment===c.yesF||r.comment===c.noF||r.comment===feminizeComment(c.yesM)||r.comment===feminizeComment(c.noM)))r.comment=commentFor(c,st,r.status)}));
 save();renderAll()}
 function gradeRows(s,store,prefix){return '<table class="crit"><tr><th>المعيار المستهدف</th><th>هل تم تحقيق المعيار؟</th><th>تعليقات التقييم</th></tr>'+
-db.criteria.filter(c=>store==='results'||((s.results||{})[c.code]||{}).status==='no').map(c=>{const r=(s[store]||{})[c.code]||{};
+db.criteria.filter(c=>store==='results'||s.ns||['no','ns'].includes(((s.results||{})[c.code]||{}).status)).map(c=>{const r=(s[store]||{})[c.code]||{};
 return`<tr class="${lvl(c.code)}"><td>${esc(c.code)}<br><small>${esc(c.text)}</small></td><td><select id="${prefix}_st_${c.code}" onchange="autoComment('${prefix}','${c.code}')">
 <option value="" ${!r.status?'selected':''}>لم يقيّم</option><option value="yes" ${r.status==='yes'?'selected':''}>نعم</option><option value="no" ${r.status==='no'?'selected':''}>لا</option></select></td>
 <td><textarea id="${prefix}_cm_${c.code}">${esc(r.comment||'')}</textarea></td></tr>`}).join('')+'</table>'}
@@ -383,16 +409,18 @@ function autoComment(prefix,code){const s=stu($(prefix==='g'?'gStudent':'rStuden
 $(prefix+'_cm_'+code).value=commentFor(c,s,$(prefix+'_st_'+code).value);updateGrades()}
 function collect(prefix,store,s){s[store]=s[store]||{};db.criteria.forEach(c=>{const st=$(prefix+'_st_'+c.code);if(st)s[store][c.code]={status:st.value,comment:$(prefix+'_cm_'+c.code).value}})}
 function updateGrades(){const s=stu($('gStudent').value);if(s){const tmp={...s.results};db.criteria.forEach(c=>{const el=$('g_st_'+c.code);if(el)tmp[c.code]={status:el.value}});
-const gd=gradeDetails(tmp);$('gGrade').value=gd.grade;$('gAwarded').value=db.criteria.filter(c=>(tmp[c.code]||{}).status==='yes').map(c=>c.code).join('، ');if($('gReason'))$('gReason').textContent='سبب التقدير: '+gd.reason}
-const r=stu($('rStudent').value);if(r){const tmp=mergedResults(r);db.criteria.forEach(c=>{const el=$('r_st_'+c.code);if(el)tmp[c.code]={status:el.value}});$('rGrade').value=gradeOf(tmp)}}
+const gd=gradeDetails(tmp,s);$('gGrade').value=gd.grade;$('gAwarded').value=db.criteria.filter(c=>(tmp[c.code]||{}).status==='yes').map(c=>c.code).join('، ');if($('gReason'))$('gReason').textContent='سبب التقدير: '+gd.reason}
+const r=stu($('rStudent').value);if(r){const tmp=mergedResults(r);db.criteria.forEach(c=>{const el=$('r_st_'+c.code);if(el)tmp[c.code]={status:el.value}});$('rGrade').value=Object.values(r.resub||{}).some(x=>x.status)||db.criteria.some(c=>{const el=$('r_st_'+c.code);return el&&el.value})?gradeOf(tmp):gradeOf(tmp,r)}}
 function renderGrade(){const s=stu($('gStudent').value);if(!s){$('gradeTable').innerHTML='لا يوجد طلاب';return}
-$('gradeTable').innerHTML=LEGEND+gradeRows(s,'results','g');$('op1').value=[s.op1,s.op2].filter(Boolean).join('\n');$('generalC').value=s.general||db.settings.generalDefault||'';updateGrades();renderSummary()}
+$('gradeTable').innerHTML=LEGEND+gradeRows(s,'results','g');
+const _nb=$('nsBtn');if(_nb){_nb.style.background=s.ns?'#b42318':'#fff';_nb.style.color=s.ns?'#fff':'#b42318';_nb.style.border='2px solid #b42318';_nb.textContent=s.ns?'NS لم يسلّم ✓':'NS لم يسلّم'}
+$('gradeTable').style.opacity=s.ns?'.45':'1';$('gradeTable').style.pointerEvents=s.ns?'none':'auto';$('op1').value=[s.op1,s.op2].filter(Boolean).join('\n');$('generalC').value=s.general||db.settings.generalDefault||'';updateGrades();renderSummary()}
 function renderSummary(){$('summary').innerHTML='<table><tr><th>الطالب</th><th>حقق</th><th>لم يحقق</th><th>لم يقيّم</th><th>التقدير</th></tr>'+
 db.students.map(s=>{const v=db.criteria.map(c=>((s.results||{})[c.code]||{}).status);
-return`<tr><td>${esc(s.name)}</td><td>${v.filter(x=>x==='yes').length}</td><td>${v.filter(x=>x==='no').length}</td><td>${v.filter(x=>!x).length}</td><td><span class="badge">${gradeOf(s.results||{})}</span></td></tr>`}).join('')+'</table>'}
-const GRADE_AR={D:'الامتياز (D)',M:'التفوق (M)',P:'النجاح (P)',U:'غير ناجح (U)'};
-function genGeneral(){const s=stu($('gStudent').value);collect('g','results',s);const g=gradeOf(s.results);
-const yes=db.criteria.filter(c=>((s.results||{})[c.code]||{}).status==='yes').map(c=>c.code);
+const gr=gradeOf(s.results||{},s);return`<tr class="${gradeCls(gr)}"><td>${esc(s.name)}</td><td>${v.filter(x=>x==='yes').length}</td><td>${v.filter(x=>x==='no').length}</td><td>${v.filter(x=>!x).length}</td><td><span class="badge ${gradeCls(gr)}">${gr}</span></td></tr>`}).join('')+'</table>'}
+const GRADE_AR={D:'الامتياز (D)',M:'التفوق (M)',P:'النجاح (P)',U:'غير ناجح (U)',NS:'لم يسلّم (NS)'};
+function genGeneral(){const s=stu($('gStudent').value);collect('g','results',s);const g=gradeOf(s.results,s);
+const yes=sortCriteria(db.criteria).filter(c=>((s.results||{})[c.code]||{}).status==='yes').map(c=>c.code);
 const no=db.criteria.filter(c=>((s.results||{})[c.code]||{}).status==='no').map(c=>c.code);
 $('generalC').value=`التقييم هو ${GRADE_AR[g]||g} في واجب «${db.settings.assignment||''}»${db.settings.unit?' ضمن '+db.settings.unit:''}.`
 +(yes.length?`\nتم تحقيق المعايير: ${yes.join('، ')}.`:'')
@@ -404,22 +432,22 @@ function renderResub(){const s=stu($('rStudent').value);if(!s)return;
 const failed=db.criteria.filter(c=>((s.results||{})[c.code]||{}).status==='no');
 $('resubTable').innerHTML=failed.length?LEGEND+gradeRows(s,'resub','r'):'<p class="hint">لا توجد معايير غير محققة لهذا الطالب.</p>';
 $('rGeneral').value=s.resubGeneral||'';updateGrades()}
-function saveResub(){const s=stu($('rStudent').value);collect('r','resub',s);s.resubGeneral=$('rGeneral').value||`التقييم هو ${GRADE_AR[gradeOf(mergedResults(s))]||''} بعد إعادة التسليم.`;save();renderAll();$('rMsg').textContent='تم الحفظ ✓'}
-function renderIV(){const s=stu($('ivStudent').value);if(!s)return;const awarded=db.criteria.filter(c=>((s.results||{})[c.code]||{}).status==='yes').map(c=>c.code);
+function saveResub(){const s=stu($('rStudent').value);collect('r','resub',s);s.resubGeneral=$('rGeneral').value||`التقييم هو ${GRADE_AR[gradeMerged(s)]||''} بعد إعادة التسليم.`;save();renderAll();$('rMsg').textContent='تم الحفظ ✓'}
+function renderIV(){const s=stu($('ivStudent').value);if(!s)return;const awarded=sortCriteria(db.criteria).filter(c=>((s.results||{})[c.code]||{}).status==='yes').map(c=>c.code);
 $('ivBody').innerHTML=`<table><tr><th>اسم الطالب</th><td>${esc(s.name)}</td><th>رقم التسجيل</th><td>${esc(s.no)}</td></tr>
 <tr><th>المقيّم</th><td>${esc(db.settings.assessor)}</td><th>المدقق الداخلي</th><td>${esc(db.settings.iv)}</td></tr>
 <tr><th>المعايير الممنوحة</th><td colspan="3">${awarded.join('، ')||'لا شيء'}</td></tr>
 <tr><th>قرار التقييم صحيح؟</th><td>نعم</td><th>معايير ممنوحة خطأ</th><td>لا يوجد</td></tr>
-<tr><th>التقدير</th><td colspan="3">${gradeOf(s.results||{})}</td></tr></table>`;
+<tr><th>التقدير</th><td colspan="3">${gradeOf(s.results||{},s)}</td></tr></table>`;
 $('ivOpinion').value=s.ivOpinion||'';$('ivAssessor').value=s.ivAssessor||''}
 function genIV(){const s=stu($('ivStudent').value);
 $('ivOpinion').value=`تمت مراجعة أدلة ${s.name} والتحقق من صحة قرارات التقييم، وتبين أن المعايير الممنوحة مستحقة بناءً على الأدلة المقدمة، ولا توجد معايير ممنوحة خطأ.`;
 $('ivAssessor').value='قرارات المقيّم دقيقة ومتسقة مع معايير الوحدة، والتعليقات واضحة ومرتبطة بالأدلة، والتغذية الراجعة بناءة وتساعد على التطور.'}
 function saveIV(){const s=stu($('ivStudent').value);s.ivOpinion=$('ivOpinion').value;s.ivAssessor=$('ivAssessor').value;save();$('ivMsg').textContent='تم الحفظ ✓'}
 function recordHTML(s,type){const g=db.settings,resub=type==='resub';
-const rows=db.criteria.filter(c=>!resub||((s.results||{})[c.code]||{}).status==='no').map(c=>{const r=(resub?(s.resub||{}):(s.results||{}))[c.code]||{};
-return`<tr><td>${esc(c.code)}</td><td>${r.status==='yes'?'نعم':r.status==='no'?'لا':''}</td><td>${esc(r.comment||'')}</td></tr>`}).join('');
-if(type==='iv'){const awarded=db.criteria.filter(c=>((s.results||{})[c.code]||{}).status==='yes').map(c=>c.code).join('، ');
+const rows=sortCriteria(db.criteria).filter(c=>!resub||s.ns||['no','ns'].includes(((s.results||{})[c.code]||{}).status)).map(c=>{const r=(resub?(s.resub||{}):(s.results||{}))[c.code]||{};const isNS=!resub&&s.ns;
+return`<tr><td>${esc(c.code)}</td><td>${isNS?'NS':r.status==='yes'?'نعم':r.status==='no'?'لا':r.status==='ns'?'NS':''}</td><td>${esc(isNS?'لم يسلّم هذا الجزء (NS).':(r.comment||''))}</td></tr>`}).join('');
+if(type==='iv'){const awarded=sortCriteria(db.criteria).filter(c=>((s.results||{})[c.code]||{}).status==='yes').map(c=>c.code).join('، ');
 return`<h2 style="text-align:center">التدقيق الداخلي لقرارات التقييم</h2><table border="1" cellspacing="0" cellpadding="6" width="100%">
 <tr><td><b>عنوان البرنامج</b></td><td>${esc(g.program)}</td><td><b>رقم تسجيل الطالب</b></td><td>${esc(s.no)}</td></tr>
 <tr><td><b>اسم الطالب</b></td><td>${esc(s.name)}</td><td><b>اسم المقيّم</b></td><td>${esc(g.assessor)}</td></tr>
@@ -462,15 +490,28 @@ const comp=bytes.slice(start,start+csize);files.push({name,data:method===8?await
 return files}
 function zipStore(files){const enc=new TextEncoder();let chunks=[],central=[],offset=0;
 for(const f of files){const name=enc.encode(f.name),crc=crc32(f.data),size=f.data.length;
-const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);lh.setUint16(26,name.length,true);
+const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);lh.setUint16(26,name.length,true);
 chunks.push(new Uint8Array(lh.buffer),name,f.data);
-const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
 ch.setUint32(16,crc,true);ch.setUint32(20,size,true);ch.setUint32(24,size,true);ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
 central.push(new Uint8Array(ch.buffer),name);offset+=30+name.length+size}
 const csize=central.reduce((a,c)=>a+c.length,0),eo=new DataView(new ArrayBuffer(22));
 eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
 return new Blob([...chunks,...central,new Uint8Array(eo.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
-const trows=t=>[...t.children].filter(x=>x.localName==='tr'), tcells=r=>[...r.children].filter(x=>x.localName==='tc');
+
+async function zipFiles(files){const enc=new TextEncoder();let chunks=[],central=[],offset=0;
+for(const f of files){const name=enc.encode(f.name),crc=crc32(f.data);let comp=f.data,method=0;
+try{const cs=new CompressionStream('deflate-raw');const buf=await new Response(new Blob([f.data]).stream().pipeThrough(cs)).arrayBuffer();
+if(buf.byteLength<f.data.length){comp=new Uint8Array(buf);method=8}}catch(e){}
+const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);
+lh.setUint16(8,method,true);lh.setUint32(14,crc,true);lh.setUint32(18,comp.length,true);lh.setUint32(22,f.data.length,true);lh.setUint16(26,name.length,true);
+chunks.push(new Uint8Array(lh.buffer),name,comp);
+const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
+ch.setUint16(10,method,true);ch.setUint32(16,crc,true);ch.setUint32(20,comp.length,true);ch.setUint32(24,f.data.length,true);ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
+central.push(new Uint8Array(ch.buffer),name);offset+=30+name.length+comp.length}
+const csize=central.reduce((a,c)=>a+c.length,0),eo=new DataView(new ArrayBuffer(22));
+eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+return new Blob([...chunks,...central,new Uint8Array(eo.buffer)],{type:'application/zip'})}const trows=t=>[...t.children].filter(x=>x.localName==='tr'), tcells=r=>[...r.children].filter(x=>x.localName==='tc');
 function setCell(cell,value){if(!cell)return;const ts=[...cell.getElementsByTagNameNS(NS,'t')];
 if(ts.length){ts[0].textContent=value??'';ts.slice(1).forEach(t=>t.textContent='')}
 else{const p=cell.getElementsByTagNameNS(NS,'p')[0];if(!p)return;const r=document.createElementNS(NS,'w:r'),t=document.createElementNS(NS,'w:t');t.textContent=value??'';r.appendChild(t);p.appendChild(r)}}
@@ -514,8 +555,8 @@ async function createOriginalDoc(s,type,opts){const bytes=Uint8Array.from(atob(T
 const files=await unzipDocx(bytes),docFile=files.find(f=>f.name==='word/document.xml');
 const xml=new DOMParser().parseFromString(new TextDecoder().decode(docFile.data),'application/xml');
 const tbl=[...xml.getElementsByTagNameNS(NS,'tbl')],body=xml.getElementsByTagNameNS(NS,'body')[0],g=db.settings;
-const items=store=>db.criteria.filter(c=>store==='results'||((s.results||{})[c.code]||{}).status==='no')
-.map(c=>{const r=(s[store]||{})[c.code]||{};return{code:c.code,text:c.text||'',status:r.status==='yes'?'نعم':r.status==='no'?'لا':'',comment:r.comment||''}});
+const items=store=>sortCriteria(db.criteria).filter(c=>store==='results'||s.ns||['no','ns'].includes(((s.results||{})[c.code]||{}).status))
+.map(c=>{const r=(s[store]||{})[c.code]||{};const isNS=store==='results'&&s.ns;return{code:c.code,text:c.text||'',status:isNS?'NS':r.status==='yes'?'نعم':r.status==='no'?'لا':r.status==='ns'?'NS':'',comment:isNS?'لم يسلّم هذا الجزء (NS).':(r.comment||'')}});
 if(type!=='resub'){const t=tbl[0];
 setAt(t,1,1,g.program);setAt(t,1,3,s.no);setAt(t,2,3,s.name);setAt(t,3,1,g.assignment);setAt(t,3,3,g.assessor);
 setAt(t,4,1,g.unit);setAt(t,5,1,g.issued);setAt(t,5,3,g.deadline);setAt(t,6,1,g.extension);
@@ -546,22 +587,23 @@ setAt(t,1,1,g.program);setAt(t,2,1,g.unit);setAt(t,3,1,g.assessor);setAt(t,3,3,g
 setAt(t,6,0,s.name+' ('+s.no+')');setAt(t,6,1,mode==='resub'?'إعادة التسليم':'التسليم الأول');
 setAt(t,6,2,awarded);setAt(t,6,3,'نعم');setAt(t,6,4,'لا يوجد');setAt(t,6,5,'—');
 setAt(t,8,1,'نعم');setAt(t,9,1,'لا');setAt(t,11,1,'نعم');setAt(t,12,1,'نعم');setAt(t,13,1,'نعم');
-setAt(t,15,0,[s.ivOpinion,s.ivAssessor].filter(Boolean).join('\n'));
+setAtBidi(t,15,0,[s.ivOpinion,s.ivAssessor].filter(Boolean).join('\n'));
 setAt(t,24,1,g.iv);setAt(t,24,3,g.feedback);setAt(t,25,1,g.assessor);setAt(t,25,3,g.feedback);
 setAt(t,26,1,g.leadIv);setAt(t,26,3,g.feedback);
 docFile.data=new TextEncoder().encode(new XMLSerializer().serializeToString(xml));
 return zipStore(files)}
 
-function preview(){const s=stu($('xScope').value==='one'?$('xStudent').value:db.students[0]?.no);if(s)$('previewBox').innerHTML=recordHTML(s,$('xType').value)}
+function preview(){const s=stu($('xScope').value==='one'?$('xStudent').value:db.students[0]?.no);if(s)$('previewBox').innerHTML=$('xType').value==='firstIv'?recordHTML(s,'first')+recordHTML(s,'iv'):recordHTML(s,$('xType').value)}
 async function exportWord(){const type=$('xType').value,list=($('xScope').value==='one'?[stu($('xStudent').value)]:db.students).filter(Boolean);
-const jobs={first:[['first','سجل_التقييم']],resub:[['resub','سجل_إعادة_التسليم']],both:[['both','سجل_التسليم_وإعادة_التسليم']],iv:[['ivFirst','التدقيق_الداخلي']],ivResub:[['ivResub','التدقيق_الداخلي_لإعادة_التسليم']]}[type];
-let n=0;for(const s of list)for(const[job,label]of jobs){n++;
+const jobs={first:[['first','سجل_التقييم']],resub:[['resub','سجل_إعادة_التسليم']],both:[['both','سجل_التسليم_وإعادة_التسليم']],firstIv:[['first','سجل_التقييم'],['ivFirst','التدقيق_الداخلي']],iv:[['ivFirst','التدقيق_الداخلي']],ivResub:[['ivResub','التدقيق_الداخلي_لإعادة_التسليم']]}[type];
+let n=0;const out=[];
+for(const s of list)for(const[job,label]of jobs){n++;
 $('xMsg').textContent='جارٍ إنشاء الملف '+n+' من '+(list.length*jobs.length)+' ('+s.name+')...';
 const blob=job==='ivFirst'?await createIVDoc(s,'first'):job==='ivResub'?await createIVDoc(s,'resub'):await createOriginalDoc(s,job);
-const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-a.download=`${label} _${(s.nameAr||s.name).replace(/[\\/:*?"<>|]+/g,' ').trim()}.docx`;a.click();
-await new Promise(r=>setTimeout(r,500))}
-$('xMsg').textContent='اكتمل إنشاء '+n+' ملفًا ✓'}
+out.push({name:`${label} _${(s.nameAr||s.name).replace(/[\\/:*?"<>|]+/g,' ').trim()}.docx`,data:new Uint8Array(await blob.arrayBuffer())})}
+if(list.length===1){for(const f of out){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f.data]));a.download=f.name;a.click();await new Promise(r=>setTimeout(r,500))}}
+else{const a=document.createElement('a');a.href=URL.createObjectURL(await zipFiles(out));a.download='سجلات_BTEC.zip';a.click()}
+$('xMsg').textContent='اكتمل إنشاء '+n+' ملفًا ✓'+(list.length>1?' داخل ملف ZIP واحد':'')}
 function backup(){const d=new Date(),p2=n=>String(n).padStart(2,'0');
 const stamp=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'_'+p2(d.getHours())+'-'+p2(d.getMinutes());
 download('نسخة_احتياطية_BTEC_'+stamp+'.json',JSON.stringify({...db,_signature:'منصة تقييم BTEC — إعداد وتصميم الأستاذ إياد خضر، مدرسة ابن تيمية الثانوية الشاملة للبنين، 0776507960',_exportedAt:new Date().toISOString()},null,2),'application/json')}
@@ -582,8 +624,8 @@ function repairAllStudents(){(db.students||[]).forEach(fixStudentFields);
 (db.assignments||[]).forEach(a=>(a.students||[]).forEach(fixStudentFields));
 (db.classes||[]).forEach(c=>(c.students||[]).forEach(fixStudentFields))}
 const UNIT6_SEED={"name": "الرسوم الرقمية والمتحركة", "settings": {"program": "Pearson BTEC International L2 Diploma in Information Technology", "unit": "الوحدة 6: مقدمة في الرسوم الرقمية والرسوم المتحركة", "assignment": "الرسوم الرقمية والمتحركة", "assessor": "", "iv": "", "leadIv": "", "issued": "13/12/2026", "deadline": "16/12/2026", "submitted": "16/12/2026", "feedback": "22/12/2026", "resubDate": "27/1/2027", "resubFeedback": "29/1/2027", "extension": "لا", "generalDefault": "", "className": "الصف العاشر"}, "criteria": [{"code": "A.P1", "text": "وصف استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات الرقمية المحددة", "yesM": "لقد قمت بوصف استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات الرقمية المحددة", "noM": "لم تقم بوصف استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات الرقمية المحددة", "yesF": "لقد قمتِ بوصف استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات الرقمية المحددة", "noF": "لم تقومي بوصف استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات الرقمية المحددة"}, {"code": "A.P2", "text": "وصف كيفية تأثير تصميم وخصائص الرسوم الرقمية والرسوم المتحركة على فعالية المنتجات المحددة", "yesM": "لقد وصفت كيفية تأثير تصميم وخصائص الرسوم الرقمية والرسوم المتحركة على فعالية المنتجات المحددة", "noM": "لم تقم بوصف كيفية تأثير تصميم وخصائص الرسوم الرقمية والرسوم المتحركة على فعالية المنتجات المحددة", "yesF": "لقد وصفتِ كيفية تأثير تصميم وخصائص الرسوم الرقمية والرسوم المتحركة على فعالية المنتجات المحددة", "noF": "لم تقومي بوصف كيفية تأثير تصميم وخصائص الرسوم الرقمية والرسوم المتحركة على فعالية المنتجات المحددة"}, {"code": "A.M1", "text": "تقييم (Assess) فعالية الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "yesM": "لقد قمت بتقييم (Assess) فعالية الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "noM": "لم تقم بتقييم (Assess) فعالية الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "yesF": "لقد قمتِ بتقييم (Assess) فعالية الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "noF": "لم تقومي بتقييم (Assess) فعالية الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة"}, {"code": "A.D1", "text": "تقييم (Evaluate) فعالية استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "yesM": "لقد قمت بتقييم (Evaluate) فعالية استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "noM": "لم تقم بتقييم (Evaluate) فعالية استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "yesF": "لقد قمتِ بتقييم (Evaluate) فعالية استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة", "noF": "لم تقومي بتقييم (Evaluate) فعالية استخدام الرسوم الرقمية والرسوم المتحركة في المنتجات المحددة"}]};
-function ensureUnit6(){if(db._unit6Seeded)return;db._unit6Seeded=true;
-const exists=db.assignments.some(x=>x.name===UNIT6_SEED.name||((x.settings||{}).unit||'').includes('الوحدة 6'));
+function ensureUnit6(){if(db._unit6Restore48)return;db._unit6Restore48=true;db._unit6Seeded=true;
+const exists=db.assignments.some(x=>x.name===UNIT6_SEED.name||(((x.settings||{}).unit||'').includes('الوحدة 6')&&(x.criteria||[]).some(k=>k.code==='A.P1')));
 if(exists)return;
 const c=db.classes.find(x=>x.id==='grade10')||db.classes.find(x=>x.name==='الصف العاشر');if(!c)return;
 const empty=db.assignments.find(x=>x.classId===c.id&&!(x.criteria&&x.criteria.length)&&!(x.students||[]).some(st=>Object.keys(st.results||{}).length));
@@ -599,8 +641,7 @@ let c=nm?db.classes.find(x=>x.name===nm):null;
 if(!c&&!nm)c=db.classes.find(x=>x.id==='grade12')||db.classes[0];
 if(!c){c={id:'c'+Date.now()+Math.floor(Math.random()*9999),name:nm,students:(a.students||[]).map(st=>({no:st.no,name:st.name,nameAr:st.nameAr||'',gender:st.gender||'M'}))};db.classes.push(c)}
 a.classId=c.id}});
-ensureUnit6();
-if(db._freshDefault){delete db._freshDefault;const u6=db.assignments.find(a=>a.classId==='grade10'&&(((a.settings||{}).unit||'').includes('الوحدة 6')||a.name.includes('الرسوم الرقمية')));if(u6){db.currentAssignment=u6.id;db.currentClass='grade10';db.settings=structuredClone(u6.settings||{});db.criteria=structuredClone(u6.criteria||[]);db.students=structuredClone(u6.students||[])}}
+ensureUnit6();ensureSeeds();
 const isPlaceholder=a=>a.name==='واجب جديد'&&!(a.criteria&&a.criteria.length);
 const _curWasPlaceholder=db.assignments.some(a=>a.id===db.currentAssignment&&isPlaceholder(a));
 db.assignments=db.assignments.filter(a=>!isPlaceholder(a));
@@ -635,20 +676,59 @@ function ensureAssignments(){ensureClasses()}
 function stashCurrent(){ensureAssignments();const a=db.assignments.find(x=>x.id===db.currentAssignment);
 if(a){a.settings=structuredClone(db.settings);a.criteria=structuredClone(db.criteria);a.students=structuredClone(db.students);
 if(db.settings.assignment)a.name=db.settings.assignment;db.currentClass=a.classId;syncRoster()}}
+
+function unitOf(a){return (a&&a.settings&&a.settings.unit)||'وحدة غير مسماة'}
+function unitsOfClass(cid){return [...new Set(db.assignments.filter(a=>a.classId===cid&&a.name!=='واجب جديد').map(unitOf))]}
+function currentUnit(){const a=db.assignments.find(x=>x.id===db.currentAssignment);return a?unitOf(a):(unitsOfClass(db.currentClass)[0]||'')}
+function switchUnit(u){stashCurrent();const a=db.assignments.find(x=>x.classId===db.currentClass&&x.name!=='واجب جديد'&&unitOf(x)===u);if(a)loadAssignment(a)}
+function critOrder(code){const m=/^([A-Z]+)\.([PMD])(\d+)$/.exec(code||'');if(!m)return 9999;const grp=Math.max(...[...m[1]].map(c=>c.charCodeAt(0)-64));return grp*100+({P:0,M:1,D:2}[m[2]])*10+ +m[3]}
+function sortCriteria(list){return [...list].sort((a,b)=>critOrder(a.code)-critOrder(b.code))}
+function mkCrit(code,text,act){return crit(code,text,'لقد قمت '+act,'لم تقم '+act)}
+function seedAssignment(clsName,match,program,unit,name,rows){
+const c=db.classes.find(x=>x.name===clsName);if(!c)return;
+const exact=rows.map(r=>mkCrit(r[0],r[1],r[2]));
+let a=db.assignments.find(x=>x.classId===c.id&&match(x));
+if(!a){const b={};SET_FIELDS.forEach(([k])=>b[k]='');b.program=program;b.unit=unit;b.assignment=name;b.className=c.name;b.gender='ذكر';b.extension='لا';
+db.assignments.push({id:'seed-'+Date.now()+'-'+Math.floor(Math.random()*9999),name:name,classId:c.id,settings:b,criteria:exact,students:(c.students||[]).map(blankStudent)});return}
+if(!Array.isArray(a.criteria))a.criteria=[];
+exact.forEach(e=>{const k=a.criteria.find(x=>x.code===e.code);
+if(k){if(!k.text)k.text=e.text;if(!k.yesM)k.yesM=e.yesM;if(!k.noM)k.noM=e.noM;if(!k.yesF)k.yesF=e.yesF;if(!k.noF)k.noF=e.noF}else a.criteria.push(e)});
+a.criteria.sort((x,y)=>critOrder(x.code)-critOrder(y.code));
+if(db.currentAssignment===a.id)db.criteria=structuredClone(a.criteria);return a}
+function ensureSeeds(){if(db._seededRestore48)return;db._seededRestore48=1;db._seeded46=1;
+if(!db._pearsonRemoved){db._pearsonRemoved=1;db.assignments=db.assignments.filter(a=>!((a.name||'').includes('Pearson المحدد')||((a.settings||{}).assignment||'').includes('Pearson المحدد')))}
+try{const c12=db.classes.find(x=>x.name==='الصف الثاني عشر');const has11=db.assignments.some(x=>((x.settings||{}).unit||'').includes('الوحدة 11')||(x.name||'').includes('ZeroLock')||(x.criteria||[]).some(k=>k.code==='AB.D1'||k.code==='CD.D2'));if(c12&&!has11){const b={};SET_FIELDS.forEach(([k,,d])=>b[k]=d);b.className=c12.name;db.assignments.push({id:'unit11-grade12',name:b.assignment,classId:c12.id,settings:b,criteria:structuredClone(DEF_CRITERIA),students:(c12.students||[]).map(blankStudent)})}}catch(e){}
+try{seedAssignment('الصف العاشر',x=>unitOf(x).includes('الوحدة 4'),'شهادة Pearson BTEC Diploma في المستوى الثاني في مجال تكنولوجيا المعلومات','الوحدة 4: مقدمة في شبكات الحاسوب','فحص الشبكة — هدف التعلم (أ)',[
+['A.P1','تحديد دور ونوع وخصائص شبكات الحاسوب المختلفة المستخدمة في المؤسسة','بتحديد دور ونوع وخصائص شبكات الحاسوب المختلفة المستخدمة في المؤسسة'],
+['A.P2','تحديد التهديدات المحتملة المرتبطة بالأمان وتدابير الأمان المستخدمة للتخفيف من المخاطر','بتحديد التهديدات المحتملة المرتبطة بالأمان وتدابير الأمان المستخدمة للتخفيف من المخاطر'],
+['A.M1','تقييم (Assess) فاعلية شبكات الحاسوب لتلبية متطلبات المؤسسة والتدابير الأمنية المستخدمة للتخفيف من المخاطر المحتملة المرتبطة بالأمان','بتقييم (Assess) فاعلية شبكات الحاسوب لتلبية متطلبات المؤسسة والتدابير الأمنية المستخدمة للتخفيف من المخاطر المحتملة المرتبطة بالأمان'],
+['A.D1','تقييم (Evaluate) فاعلية شبكات الحاسوب لتلبية متطلبات المؤسسة والتدابير الأمنية المستخدمة للتخفيف من المخاطر المحتملة المرتبطة بالأمان','بتقييم (Evaluate) فاعلية شبكات الحاسوب لتلبية متطلبات المؤسسة والتدابير الأمنية المستخدمة للتخفيف من المخاطر المحتملة المرتبطة بالأمان']])}catch(e){}
+try{seedAssignment('الصف العاشر',x=>x.name.includes('تصميم وتطوير')||((x.settings||{}).assignment||'').includes('تصميم وتطوير')||(x.criteria||[]).some(k=>k.code==='C.P5'||k.code==='B.P3'),'شهادة Pearson BTEC Diploma في المستوى الثاني في مجال تكنولوجيا المعلومات','الوحدة 6: مقدمة في الرسوم الرقمية والرسوم المتحركة','تصميم وتطوير الرسومات الرقمية',[
+['B.P3','انتاج تصميمات أساسية للرسوم الرقمية والرسوم المتحركة لتلبية موجز العميل','بإنتاج تصميمات أساسية للرسوم الرقمية والرسوم المتحركة لتلبية موجز العميل'],
+['B.P4','تحديد العوامل القانونية والأخلاقية التي تُراعى عند الرد على موجز العميل','بتحديد العوامل القانونية والأخلاقية التي تُراعى عند الرد على موجز العميل'],
+['B.M2','إعداد تصميمات مفصلة وفعالة للرسوم الرقمية والرسوم المتحركة، بما في ذلك شرح العوامل القانونية والأخلاقية ذات الصلة، استجابة لموجز العميل.','بإعداد تصميمات مفصلة وفعالة للرسوم الرقمية والرسوم المتحركة، بما في ذلك شرح العوامل القانونية والأخلاقية ذات الصلة، استجابة لموجز العميل'],
+['B.D2','إعداد تصميمات شاملة للرسوم الرقمية والرسوم المتحركة، بما في ذلك تقييم العوامل القانونية والأخلاقية ذات الصلة، استجابة لموجز العميل.','بإعداد تصميمات شاملة للرسوم الرقمية والرسوم المتحركة، بما في ذلك تقييم العوامل القانونية والأخلاقية ذات الصلة، استجابة لموجز العميل'],
+['C.P5','إنتاج الرسومات الرقمية والرسوم المتحركة التي تستخدم بشكل أساسي بعض أدوات البرامج المناسبة استجابة لموجز العميل','بإنتاج الرسومات الرقمية والرسوم المتحركة التي تستخدم بشكل أساسي بعض أدوات البرامج المناسبة استجابة لموجز العميل'],
+['C.M3','انتاج الرسوميات الرقمية والرسوم المتحركة باستخدام مجموعة من أدوات البرامج لتلبية احتياجات العميل المحددة','بإنتاج الرسوميات الرقمية والرسوم المتحركة باستخدام مجموعة من أدوات البرامج لتلبية احتياجات العميل المحددة'],
+['C.D3','إنتاج رسومات رقمية ورسوم متحركة فعالة ومُحسّنة باستخدام مجموعة من أدوات البرامج لتلبية احتياجات العميل المحددة بشكل كامل','بإنتاج رسومات رقمية ورسوم متحركة فعالة ومُحسّنة باستخدام مجموعة من أدوات البرامج لتلبية احتياجات العميل المحددة بشكل كامل']])}catch(e){}}
+
 function renderAssignments(){ensureClasses();const cs=$('classSelect');
 if(cs){cs.innerHTML=db.classes.filter(c=>['الصف العاشر','الصف الحادي عشر','الصف الثاني عشر'].includes(c.name)).map(c=>`<option value="${c.id}">${esc(c.name)} — ${c.students.length} طالبًا — ${db.assignments.filter(a=>a.classId===c.id&&a.name!=='واجب جديد').length} واجب</option>`).join('');cs.value=db.currentClass}
 const nc=$('newClass');if(nc){const prev=nc.value;nc.innerHTML=db.classes.filter(c=>['الصف العاشر','الصف الحادي عشر','الصف الثاني عشر'].includes(c.name)).map(c=>`<option value="${c.id}">${c.name} — ${(c.students||[]).length} طالبًا</option>`).join('');
 nc.value=[...nc.options].some(o=>o.value===prev)?prev:([...nc.options].some(o=>o.value===db.currentClass)?db.currentClass:(nc.options[0]?nc.options[0].value:''));updateNewStudentsNote()}
 const mv=$('moveClassSelect');if(mv)mv.innerHTML=db.classes.filter(c=>['الصف العاشر','الصف الحادي عشر','الصف الثاني عشر'].includes(c.name)).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
 const dl=$('classList');if(dl)dl.innerHTML=db.classes.filter(c=>['الصف العاشر','الصف الحادي عشر','الصف الثاني عشر'].includes(c.name)).map(c=>`<option value="${esc(c.name)}">`).join('');
+const us=$('unitSelect');if(us){us.innerHTML=unitsOfClass(db.currentClass).map(u=>`<option value="${esc(u)}">${esc(u)}</option>`).join('')||'<option value="">لا توجد وحدة بعد</option>';us.value=currentUnit()}
 const el=$('assignmentSelect');if(!el)return;
-el.innerHTML=db.assignments.filter(a=>a.classId===db.currentClass&&a.name!=='واجب جديد').map(a=>`<option value="${a.id}">${esc(a.name)} — ${a.criteria.length} معيارًا — ${a.students.length} طالبًا</option>`).join('')||'<option value="">لا يوجد واجب لهذا الصف بعد</option>';
+el.innerHTML=db.assignments.filter(a=>a.classId===db.currentClass&&a.name!=='واجب جديد'&&unitOf(a)===currentUnit()).map(a=>`<option value="${a.id}">${esc(a.name)} — ${a.criteria.length} معيارًا — ${a.students.length} طالبًا</option>`).join('')||'<option value="">لا يوجد واجب لهذا الصف بعد</option>';
 el.value=db.currentAssignment;
 const c=currentClassObj();
-const chips='<span class="chipLbl">الصف:</span>'+db.classes.filter(x=>['الصف العاشر','الصف الحادي عشر','الصف الثاني عشر'].includes(x.name)).map(x=>`<button class="${x.id===db.currentClass?'on':''}" onclick="switchClass('${x.id}')">${esc(x.name)} (${x.students.length})</button>`).join('')
-+'<span class="chipLbl">الواجب:</span><select onchange="switchAssignment(this.value)" style="width:auto;min-width:220px;padding:8px 12px;font-weight:700">'
-+(db.assignments.filter(a=>a.classId===db.currentClass&&a.name!=='واجب جديد').map(a=>`<option value="${a.id}" ${a.id===db.currentAssignment?'selected':''}>${esc(a.name)}</option>`).join('')||'<option value="">لا يوجد واجب لهذا الصف بعد</option>')+'</select>';
-['dashChips','stuChips'].forEach(id=>{const e=$(id);if(e)e.innerHTML=chips});
+const chips='<div class="selGroup"><span class="chipLbl">الصف</span><div class="classBtns">'+db.classes.filter(x=>['الصف العاشر','الصف الحادي عشر','الصف الثاني عشر'].includes(x.name)).map(x=>`<button class="${x.id===db.currentClass?'on':''}" onclick="switchClass('${x.id}')">${esc(x.name)} (${x.students.length})</button>`).join('')+'</div></div>'
++'<div class="selGroup" style="flex:1"><span class="chipLbl">الوحدة</span><select onchange="switchUnit(this.value)" style="padding:8px 12px;font-weight:700">'
++(unitsOfClass(db.currentClass).map(u=>`<option value="${esc(u)}" ${u===currentUnit()?'selected':''}>${esc(u)}</option>`).join('')||'<option value="">لا توجد وحدة بعد</option>')+'</select></div>'
++'<div class="selGroup" style="flex:1"><span class="chipLbl">الواجب</span><select onchange="switchAssignment(this.value)" style="padding:8px 12px;font-weight:700">'
++(db.assignments.filter(a=>a.classId===db.currentClass&&a.name!=='واجب جديد'&&unitOf(a)===currentUnit()).map(a=>`<option value="${a.id}" ${a.id===db.currentAssignment?'selected':''}>${esc(a.name)}</option>`).join('')||'<option value="">لا يوجد واجب لهذه الوحدة بعد</option>')+'</select></div>';
+['dashChips','stuChips','critChips','gradeChips','resubChips','ivChips','exportChips'].forEach(id=>{const e=$(id);if(e)e.innerHTML=chips});
 const cr=$('crumb');if(cr)cr.textContent=(c&&['الصف العاشر','الصف الحادي عشر','الصف الثاني عشر'].includes(c.name))?c.name:''}
 function loadAssignment(a){db.currentAssignment=a.id;db.currentClass=a.classId;
 const _cls=(db.classes||[]).find(c=>c.id===a.classId);
@@ -942,4 +1022,50 @@ if(sc&&sc.textContent.trim()!=='مدرسة ابن تيمية الثانوية ا
 <button class="rsGo" onclick="doReset()">تنفيذ التصفير</button>
 <button class="rsCancel" onclick="closeReset()">إلغاء</button>
 </div></div></div>
-<script>window.addEventListener('load',function(){var run=function(){try{var id=localStorage.getItem('btec_visitor_id');if(!id){id='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('btec_visitor_id',id);}var today=new Date().toLocaleDateString('en-GB');var q=(localStorage.getItem('btec_counted_day')===today)?'':'?action=visit&event='+encodeURIComponent('زيارة')+'&id='+encodeURIComponent(id)+'&page='+encodeURIComponent(location.pathname);var ctl=('AbortController' in window)?new AbortController():null;if(ctl)setTimeout(function(){ctl.abort();},6000);fetch('https://script.google.com/macros/s/AKfycbwkIqVjfStNs_EI4isgQ0M6p6o-th_4c4UjJqP8qqokEosdFe7rB1HVFGltL0RVltIt9A/exec'+q,ctl?{signal:ctl.signal}:undefined).then(function(r){return r.json();}).then(function(d){localStorage.setItem('btec_counted_day',today);var el=document.getElementById('visitCounter');if(el)el.textContent='👥 عدد الزوار: '+d.visitors;}).catch(function(){var el=document.getElementById('visitCounter');if(el)el.textContent='👥 عدد الزوار';});}catch(e){}};if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:3000});else setTimeout(run,1200);});</script></body></html>
+
+<script>
+(function(){var el=document.getElementById('visitorCounter');if(!el)return;
+var today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Amman'});
+function show(n){el.textContent='👥 عدد الزوار: '+Number(n).toLocaleString('en-US')}
+try{var day=localStorage.getItem('btec_visit_day'),cached=localStorage.getItem('btec_visit_count');
+if(day===today&&cached){show(cached);return}}catch(e){}
+fetch('https://script.google.com/macros/s/AKfycbwkIqVjfStNs_EI4isgQ0M6p6o-th_4c4UjJqP8qqokEosdFe7rB1HVFGltL0RVltIt9A/exec')
+.then(function(r){return r.text()}).then(function(t){var m=String(t).match(/\d[\d,]*/);if(!m)throw 0;
+var n=m[0].replace(/,/g,'');show(n);
+try{localStorage.setItem('btec_visit_day',today);localStorage.setItem('btec_visit_count',n)}catch(e){}})
+.catch(function(){try{var c=localStorage.getItem('btec_visit_count');if(c)show(c);else el.textContent='👥 عدد الزوار'}catch(e){el.textContent='👥 عدد الزوار'}})})();
+</script>
+
+<div id="mobileNotice" role="status" aria-live="polite">
+<div class="mnIcon">💻</div>
+<div class="mnBody">
+<div class="mnTitle">تنبيه لطيف قبل أن تبدأ</div>
+<div class="mnText">منصة تقييم BTEC مصممة ومخصصة للعمل على <b>الكمبيوتر فقط</b>، فقد تبدو بعض الجداول والأزرار ضيقة على شاشة الهاتف. يمكنك المتابعة من هنا، ولأفضل تجربة افتحها من كمبيوتر.</div>
+<button class="mnBtn" onclick="closeMobileNotice()">فهمت، متابعة العمل</button>
+<div class="mnBar"><i></i></div>
+</div>
+<button class="mnClose" onclick="closeMobileNotice()" aria-label="إغلاق">✕</button>
+</div>
+<script>
+(function(){var el=document.getElementById('mobileNotice');if(!el)return;
+function isMobile(){var ua=navigator.userAgent||'';
+var uaMobile=/Android|iPhone|iPod|Windows Phone|webOS|BlackBerry/i.test(ua);
+var small=window.matchMedia('(max-width: 820px)').matches;
+var coarse=window.matchMedia('(pointer: coarse)').matches;
+return small&&(coarse||uaMobile)}
+var dismissed=false,timer=null;
+try{dismissed=sessionStorage.getItem('btec_mobile_notice')==='1'}catch(e){}
+function close(){if(!el.classList.contains('show'))return;dismissed=true;
+try{sessionStorage.setItem('btec_mobile_notice','1')}catch(e){}
+clearTimeout(timer);el.classList.add('hide');
+setTimeout(function(){el.classList.remove('show','hide')},480)}
+window.closeMobileNotice=close;
+function maybeShow(){if(dismissed)return;
+if(isMobile()&&!el.classList.contains('show')){el.classList.add('show');
+clearTimeout(timer);timer=setTimeout(close,9000)}
+else if(!isMobile()&&el.classList.contains('show')){el.classList.remove('show');clearTimeout(timer)}}
+setTimeout(maybeShow,700);
+window.addEventListener('resize',maybeShow);
+window.addEventListener('orientationchange',maybeShow)})();
+</script>
+</body></html>
